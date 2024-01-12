@@ -1,0 +1,24 @@
+= Setup for Perl =
+
+If using [https://www.perl.org/ Perl] scripts, specify locales by editing <code>/etc/default/locale</code>:
+ LANG=C.UTF-8
+ LC_ALL=C
+
+Test it:
+ perl -e exit
+
+Install the necessary package for the documentation of Perl scripts:
+ sudo apt install perl-doc
+
+= Control user =
+
+The xPL scripts are meant to be run by a user other than <code>root</code>.
+Add the <code>control</code> user:
+ sudo useradd -m -g users -G users,dialout,audio -s /bin/bash control
+ sudo passwd control
+
+Install the scripts:
+  su control
+  mkdir ~/Controls
+  cd ~/Controls
+  git clone https://github.com/fcorthay/xPL.git
