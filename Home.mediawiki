@@ -1,1 +1,13 @@
 [https://en.wikipedia.org/wiki/XPL_Protocol '''xPL'''] is an open protocol intended to permit the control and monitoring of home automation devices.
+
+= Setup for Perl =
+
+If using [https://www.perl.org/ Perl] scripts, one might want to specify locales by editing <code>/etc/default/locale</code>:
+ LANG=C.UTF-8
+ LC_ALL=C
+
+Test it:
+ perl -e exit
+
+Install the necessary package for the documentation of Perl scripts:
+ apt install perl-doc
