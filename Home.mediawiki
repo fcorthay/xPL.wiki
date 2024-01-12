@@ -1,0 +1,1 @@
+[https://en.wikipedia.org/wiki/XPL_Protocol '''xPL'''] is an open protocol intended to permit the control and monitoring of home automation devices.
