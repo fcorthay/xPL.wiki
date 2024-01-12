@@ -1,5 +1,5 @@
 [https://en.wikipedia.org/wiki/XPL_Protocol '''xPL'''] is an open protocol intended to permit the control and monitoring of home automation devices.
 
-Install the xPL scripts:
-* [[base install|base installation]]
-
+Install the xPL system:
+* [[base install|base elements]]
+* [[XPL hub|the xPL hub and test scripts]]
