@@ -1,5 +1,5 @@
 = Base scripts =
-The git code contains:
+The <code>xPL-base</code> directory contains:
 * <code>xpl-hub.pl</code>: the hub
 * <code>xpl-monitor.pl</code>: a monitor which allows to view the xPL messages
 * <code>xpl-send.pl</code>: a utility for sending xPL messages
@@ -13,18 +13,18 @@ The git code contains:
 
 Launch the hub:
  su control
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL/xPL-base
  $SCRIPTS_BASE_DIR/xpl-hub.pl -h
  $SCRIPTS_BASE_DIR/xpl-hub.pl -vl /tmp/xpl-hub.log
 
 Monitor xPL messages: open a second terminal window and:
  su control
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL/xPL-base
  $SCRIPTS_BASE_DIR/xpl-monitor.pl -h
  $SCRIPTS_BASE_DIR/xpl-monitor.pl -vf
 
 Send a message: open a third terminal window and:
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL/xPL-base
  $SCRIPTS_BASE_DIR/xpl-send.pl -h
  $SCRIPTS_BASE_DIR/xpl-send.pl -vc hbeat.end world=hello
 
@@ -64,7 +64,7 @@ After=network-online.target
 Type=simple
 User=control
 Group=users
-ExecStart=/home/control/Controls/xPL/xpl-hub.pl -l /tmp/xpl-hub.log
+ExecStart=/home/control/Controls/xPL/xPL-base/xpl-hub.pl -l /tmp/xpl-hub.log
 Restart=always
 
 [Install]
@@ -103,7 +103,7 @@ author      "Francois Corthay"
 #-------------------------------------------------------------------------------
 # Configuration variables
 #
-env SCRIPTS_DIR='/home/control/Controls/xPL'
+env SCRIPTS_DIR='/home/control/Controls/xPL/xPL-base'
 env SCRIPT_NAME='xpl-hub.pl'
 env PARAMETERS='-l /tmp/xpl-hub.log'
 
@@ -161,7 +161,7 @@ In order to have the system launch the xPL hub, edit <code>/Library/LaunchDaemon
     <false/>
     <key>ProgramArguments</key>
     <array>
-      <string>/Users/control/Controls/xPL/xpl-hub.pl</string>
+      <string>/Users/control/Controls/xPL/xPL-base/xpl-hub.pl</string>
       <string>-w</string>
       <string>20</string>
       <string>-l</string>
