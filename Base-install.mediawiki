@@ -1,5 +1,7 @@
 = Setup for Perl =
 
+== Locales ==
+
 If using [https://www.perl.org/ Perl] scripts, specify locales by editing <code>/etc/default/locale</code>:
  LANG=C.UTF-8
  LC_ALL=C
@@ -7,8 +9,18 @@ If using [https://www.perl.org/ Perl] scripts, specify locales by editing <code>
 Test it:
  perl -e exit
 
+== Scripts documentation ==
+
 Install the necessary package for the documentation of Perl scripts:
  sudo apt install perl-doc
+
+== Library for finding Ethernet interfaces ==
+
+Install the Perl library to find the Ethernet interfaces:
+ sudo apt install libio-interface-perl
+
+Lookup the existing interfaces on the computer:
+ perl -MIO::Interface::Simple '-E say $_->address for grep { $_->is_running && defined $_->address } IO::Interface::Simple->interfaces'
 
 = Control user =
 
@@ -22,3 +34,4 @@ Install the scripts:
   mkdir ~/Controls
   cd ~/Controls
   git clone https://github.com/fcorthay/xPL.git
+  exit
