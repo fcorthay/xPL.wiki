@@ -39,7 +39,7 @@ If it works, stop all the running xPL scripts.
 
 The Python hub works similarly to the Perl hub.
 The scripts can be mixed (e.g. Perl hub and Python monitor).
-Only the Python scripts terminate with <code>.py</code> (e.g. <code>$SCRIPTS_BASE_DIR/xpl-hub.py -h</code> instead of <code>$SCRIPTS_BASE_DIR/xpl-hub.pl -h</code>).
+Only the Python scripts terminate with <code>.py</code> (e.g. <code>$SCRIPTS_BASE_DIR/xpl-monitor.py</code> instead of <code>$SCRIPTS_BASE_DIR/xpl-monitor.pl</code>).
 
 = Launch the hub at startup =
 
@@ -50,8 +50,9 @@ Launching the xPL system on a machine requires the following sequencing:
 
 == Debian with SystemD ==
 
-On Debian with [https://wiki.debian.org/systemd systemd] (such as [https://www.raspbian.org/ Raspbian]
-or recent [https://www.ubuntu.com/ Ubuntu] versions), the scripts can be defined as services.
+On [https://www.debian.org/ Debian] with [https://wiki.debian.org/systemd systemd]
+(or derivatives such as [https://www.raspbian.org/ Raspbian] or recent [https://www.ubuntu.com/ Ubuntu] versions),
+the scripts can be defined as services.
 
 Edit <code>/lib/systemd/system/xpl-hub.service</code>:
 <pre>
