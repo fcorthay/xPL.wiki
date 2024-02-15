@@ -22,6 +22,19 @@ Install the Perl library to find the Ethernet interfaces:
 Lookup the existing interfaces on the computer:
  perl -MIO::Interface::Simple '-E say $_->address for grep { $_->is_running && defined $_->address } IO::Interface::Simple->interfaces'
 
+= Setup for Python =
+
+Install <code>pip</code> (Python Installs Packages), the Python package manager:
+ sudo apt install -y python3-pip
+
+== Network interfaces ==
+
+Install <code>netifaces</code> globally to get access to a list of the network interfaces:
+ sudo apt install -y python3-netifaces
+
+Install <code>netifaces</code> locally:
+ pip3 install netifaces
+
 = Control user =
 
 The xPL scripts are meant to be run by a user other than <code>root</code>.
