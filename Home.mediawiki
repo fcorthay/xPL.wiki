@@ -3,6 +3,7 @@
 Install the xPL system:
 * [[base install|base elements]]
 * [[XPL hub|the xPL hub and test scripts]]
+* [[utilities]]
 * [[home control|home control infrastructure]]
 
 Elder Perl scripts are found on my [http://www.dspc.ch/xPL/ previous xPL wiki].
