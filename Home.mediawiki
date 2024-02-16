@@ -6,4 +6,9 @@ Install the xPL system:
 * [[utilities]]
 * [[home control|home control infrastructure]]
 
+The xPL system does not have to be centralized.
+It can run on separate machines in a same network.
+The different tasks can be distributed over several devices who each accomplish their own set of tasks at their specific location.
+Each of the devices need to have their own hub running.
+
 Elder Perl scripts are found on my [http://www.dspc.ch/xPL/ previous xPL wiki].
