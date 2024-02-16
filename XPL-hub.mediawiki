@@ -1,15 +1,13 @@
 = Base scripts =
 The <code>xPL-base</code> directory contains:
-* <code>xpl-hub.pl</code>: the hub
-* <code>xpl-monitor.pl</code>: a monitor which allows to view the xPL messages
+* <code>xpl-hub.pl</code>, <code>xpl-hub.py</code>: the hub
+* <code>xpl-monitor.pl</code>, <code>xpl-monitor.py</code>: a monitor which allows to view the xPL messages
 * <code>xpl-send.pl</code>, <code>xpl-send.py</code>: a utility for sending xPL messages
 * <code>xPL</code>: a directory containing functions common to many the scripts
 
-''python scripts still coming''
-
 = Test the hub =
 
-== Perl hub ==
+== Perl hub and utilities ==
 
 Launch the hub:
  su control
@@ -35,7 +33,7 @@ The hub also logs the connected clients:
 
 If it works, stop all the running xPL scripts.
 
-== Python hub ==
+== Python hub and utilities ==
 
 The Python hub works similarly to the Perl hub.
 The scripts can be mixed (e.g. Perl hub and Python monitor).
@@ -48,11 +46,14 @@ Launching the xPL system on a machine requires the following sequencing:
 * once the hub is up, most of the xPL clients can be started
 * some xPL clients may have to wait for other clients to be up and running
 
+The daemon definition files are presented here with the reference to the Perl scripts.
+Change <code>.pl</code> to <code>.py</code> if Python is preferred.
+
 == Debian with SystemD ==
 
 On [https://www.debian.org/ Debian] with [https://wiki.debian.org/systemd systemd]
 (or derivatives such as [https://www.raspbian.org/ Raspbian] or recent [https://www.ubuntu.com/ Ubuntu] versions),
-the scripts can be defined as services.
+the hub can be defined as a service.
 
 Edit <code>/lib/systemd/system/xpl-hub.service</code>:
 <pre>
@@ -146,7 +147,7 @@ Reboot the machine and check for the daemon:
 On Mac OS, the xPL agents can be started as [https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html Launch Daemons].
 The Mac OS <code>launchd</code> daemon was designed to remove the need for dependency ordering among daemons.
 In order to cope with this, the xPL scripts come with a <code>-w</code> parameter
-which defines a waiting time, in seconds, before the script actually does anything.
+which defines a waiting time, in seconds, before the script actually starts doing anything.
 
 In order to have the system launch the xPL hub, edit <code>/Library/LaunchDaemons/xpl-hub.plist</code>:
 <pre>
