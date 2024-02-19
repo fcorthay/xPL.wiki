@@ -1,9 +1,9 @@
 = Base scripts =
 The <code>xPL-base</code> directory contains:
+* <code>common.pl</code>, <code>common.py</code>: modules providing common functions to all scripts
 * <code>xpl-hub.pl</code>, <code>xpl-hub.py</code>: the hub
 * <code>xpl-monitor.pl</code>, <code>xpl-monitor.py</code>: a monitor which allows to view the xPL messages
 * <code>xpl-send.pl</code>, <code>xpl-send.py</code>: a utility for sending xPL messages
-* <code>xPL</code>: a directory containing functions common to many of the scripts
 
 = Test the hub =
 
@@ -11,20 +11,20 @@ The <code>xPL-base</code> directory contains:
 
 Launch the hub:
  su control
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL/xPL-base
- $SCRIPTS_BASE_DIR/xpl-hub.pl -h
- $SCRIPTS_BASE_DIR/xpl-hub.pl -vl /tmp/xpl-hub.log
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-hub.pl -h
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-hub.pl -vl /tmp/xpl-hub.log
 
 Monitor xPL messages: open a second terminal window and:
  su control
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL/xPL-base
- $SCRIPTS_BASE_DIR/xpl-monitor.pl -h
- $SCRIPTS_BASE_DIR/xpl-monitor.pl -vf
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.pl -h
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.pl -vf
 
 Send a message: open a third terminal window and:
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL/xPL-base
- $SCRIPTS_BASE_DIR/xpl-send.pl -h
- $SCRIPTS_BASE_DIR/xpl-send.pl -vc hbeat.end world=hello
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.pl -h
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.pl -vc hbeat.end world=hello
 
 You should see the corresponding <code>world=hello</code> message in the second terminal window.
 
@@ -37,7 +37,7 @@ If it works, stop all the running xPL scripts.
 
 The Python hub works similarly to the Perl hub.
 The scripts can be mixed (e.g. Perl hub and Python monitor).
-Only the Python scripts terminate with <code>.py</code> (e.g. <code>$SCRIPTS_BASE_DIR/xpl-monitor.py</code> instead of <code>$SCRIPTS_BASE_DIR/xpl-monitor.pl</code>).
+Only the Python scripts terminate with <code>.py</code> (e.g. <code>$SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.py</code> instead of <code>$SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.pl</code>).
 
 = Launch the hub at startup =
 
