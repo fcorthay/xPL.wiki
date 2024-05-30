@@ -8,6 +8,8 @@ The <code>utilities</code> directory contains:
 = Central clock =
 
 The central clock emits a message every minute giving the information of the hour and the minute.
+
+Test it:
  su control
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
  $SCRIPTS_BASE_DIR/utilities/xpl-clock.pl -h
@@ -18,8 +20,46 @@ It can be used to automate controls based on the day time.
 
 = Audio alerts =
 
+The audio alerts are simply sounds being played on request.
+
+Make sure that the control user has access to the audio output:
+ groups control
+ sudo usermod -G audio control
+
+Test playing a sound:
+ aplay -l
+ SOUND_FILES_LOCATION='/home/control/Controls/xPL/utilities/sounds'
+ aplay $SOUND_FILES_LOCATION/ring.wav
+
+The command <code>aplay</code> only deals with <code>.wav</code> files.
+If one wants to work with other file formats, an option is <code>aplay</code>:
+ sudo apt install -y ffmpeg
+ ffplay -nodisp -autoexit -loglevel quiet $SOUND_FILES_LOCATION/eurovision.mp3
+In that case, the configuration item <code>playCommand</code> has to be adapted.
+
+Test the service:
  su control
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
  $SCRIPTS_BASE_DIR/utilities/xpl-alert.pl -h
  $SCRIPTS_BASE_DIR/utilities/xpl-alert.pl -v
  exit
+
+= Launch the services at startup =
+
+Launching these utilitiy services at startup us done simularly to the [[XPL-hub#user-content-Launch_the_hub_at_startup|xPL hub]].
+For the audio alert on Debian, edit /lib/systemd/system/xpl-alert.service :
+<pre>
+[Unit]
+Description=xPL audio alert
+After=xpl-hub.target
+
+[Service]
+Type=simple
+User=control
+Group=users
+ExecStart=/home/control/Controls/xPL/utilities/xpl-alert.pl -n home -s ring.wav
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+</pre>
