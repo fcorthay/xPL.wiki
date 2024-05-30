@@ -1,0 +1,25 @@
+Some general purpose services can show handy in a home control system.
+
+The <code>utilities</code> directory contains:
+* <code>xpl-clock.pl</code>, <code>xpl-clock.py</code>: a central clock which provides one tick every minute
+* <code>xpl-alert.pl</code> : a service emitting audio alerts on demand
+* the ability to launch scripts
+
+= Central clock =
+
+The central clock emits a message every minute giving the information of the hour and the minute.
+ su control
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/utilities/xpl-clock.pl -h
+ $SCRIPTS_BASE_DIR/utilities/xpl-clock.pl -v
+ exit
+
+It can be used to automate controls based on the day time.
+
+= Audio alerts =
+
+ su control
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/utilities/xpl-alert.pl -h
+ $SCRIPTS_BASE_DIR/utilities/xpl-alert.pl -v
+ exit
