@@ -50,7 +50,7 @@ In another window, send the command:
 = Launch the services at startup =
 
 Launching these utilitiy services at startup us done simularly to the [[XPL-hub#user-content-Launch_the_hub_at_startup|xPL hub]].
-For the audio alert on Debian, edit /lib/systemd/system/xpl-alert.service :
+For the audio alert on Debian, edit <code>/lib/systemd/system/xpl-alert.service</code> :
 <pre>
 [Unit]
 Description=xPL audio alert
@@ -66,3 +66,13 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 </pre>
+
+Activate the service:
+ sudo systemctl enable xpl-actions.service
+ sudo service xpl-actions start
+
+Reboot and check:
+ ps ax | grep -v grep | grep -i xpl
+ ps aux | grep -i xpl | grep -v grep | sed 's/.*\/Controls\///'
+ systemctl list-units --type=service --state=running | grep xpl
+ service xpl-actions status
