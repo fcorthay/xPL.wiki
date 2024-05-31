@@ -12,8 +12,8 @@ The central clock emits a message every minute giving the information of the hou
 Test it:
  su control
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/utilities/xpl-clock.pl -h
- $SCRIPTS_BASE_DIR/utilities/xpl-clock.pl -v
+ $SCRIPTS_BASE_DIR/utilities/xpl-clock.py -h
+ $SCRIPTS_BASE_DIR/utilities/xpl-clock.py -v
  exit
 
 It can be used to automate controls based on the day time.
@@ -45,18 +45,24 @@ Test the service:
 
 In another window, send the command:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/xpl-send.pl -v -c alert.basic command=play soundFile=ring.wav
+ $SCRIPTS_BASE_DIR/xpl-send.py -v -c alert.basic command=play soundFile=ring.wav
 
 = Launch commands =
 
 Test the service:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/utilities/xpl-actions.pl -h
- $SCRIPTS_BASE_DIR/utilities/xpl-actions.pl -v
+ $SCRIPTS_BASE_DIR/utilities/xpl-actions.py -h
+ $SCRIPTS_BASE_DIR/utilities/xpl-actions.py -v
 
 In another terminal window:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- xPL-base/xpl-send.pl -v -d dspc-actions.Persephone -c actions.basic command=ls.bash directory=/home
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -d dspc-actions.Persephone -c actions.basic command=ls.bash
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -d dspc-actions.Persephone -c actions.basic command=ls.bash directory=/home
+
+The command is meant to execute some action.
+In the python version,
+the terminal outputs of the commands are logged in the files specified by the <code>logFile</code> parameter:
+ cat /tmp/xpl-actions.log
 
 = Launch the services at startup =
 
