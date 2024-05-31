@@ -3,7 +3,7 @@ Some general purpose services can show handy in a home control system.
 The <code>utilities</code> directory contains:
 * <code>xpl-clock.pl</code>, <code>xpl-clock.py</code>: a central clock which provides one tick every minute
 * <code>xpl-alert.pl</code> : a service emitting audio alerts on demand
-* the ability to launch scripts
+* <code>xpl-actions.pl</code> : the ability to launch commands with an xPL command
 
 = Central clock =
 
@@ -46,6 +46,17 @@ Test the service:
 In another window, send the command:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
  $SCRIPTS_BASE_DIR/xpl-send.pl -v -c alert.basic command=play soundFile=ring.wav
+
+= Launch commands =
+
+Test the service:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/utilities/xpl-actions.pl -h
+ $SCRIPTS_BASE_DIR/utilities/xpl-actions.pl -v
+
+In another terminal window:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ xPL-base/xpl-send.pl -v -d dspc-actions.Persephone -c actions.basic command=ls.bash directory=/home
 
 = Launch the services at startup =
 
