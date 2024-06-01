@@ -5,6 +5,7 @@ Install the xPL system:
 * [[XPL hub|the xPL hub and test scripts]]
 * [[utilities]]
 * [[home control|home control infrastructure]]
+* [[audio-video|audio/video devices]]
 
 The xPL system does not have to be centralized.
 It can run on separate machines in a same network.
