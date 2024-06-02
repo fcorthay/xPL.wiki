@@ -1,4 +1,4 @@
-The xPL infrastructure allows me to control the music played in the different rooms and the lounge screen.
+The xPL infrastructure allows me to control the music played in the different rooms and the state of the lounge screen.
 
 = Multiroom audio =
 
