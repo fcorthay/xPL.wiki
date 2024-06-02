@@ -66,7 +66,7 @@ the terminal outputs of the commands are logged in the files specified by the <c
 
 = Launch the services at startup =
 
-Launching these utilitiy services at startup us done simularly to the [[XPL-hub#user-content-Launch_the_hub_at_startup|xPL hub]].
+Launching these utilitiy services at startup us done similarly to the [[XPL-hub#user-content-Launch_the_hub_at_startup|xPL hub]].
 For the audio alert on Debian, edit <code>/lib/systemd/system/xpl-alert.service</code> :
 <pre>
 [Unit]
