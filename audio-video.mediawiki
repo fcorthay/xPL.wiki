@@ -10,3 +10,13 @@ Both can be controlled per <i>JavaScript Object Notation - Remote Procedure Call
 
 The room receivers are [https://www.raspberrypi.com/products/raspberry-pi-3-model-b/ Raspberry Pi&nbsp;3] modules with an amplifier hat.
 They run a [https://mjaggard.github.io/snapcast/ snapcast] client which can be controlled by the available [https://github.com/badaix/snapcast/blob/develop/doc/json_rpc_api/control.md#requests requests].
+
+Test the control:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/audio-video/xpl-snapcast.py -h
+ $SCRIPTS_BASE_DIR/utilities/xpl-snapcast.py -v
+
+In another terminal wondow, send the commands:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c snapcast.basic client=* command=volume level=50
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c snapcast.basic client=* command=mute
