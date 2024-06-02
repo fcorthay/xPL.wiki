@@ -20,3 +20,7 @@ In another terminal wondow, send the commands:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
  $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c snapcast.basic client=* command=volume level=50
  $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c snapcast.basic client=* command=mute
+
+= Launching the services at startup =
+
+Launching these audio-video services at startup us done similarly to the [[utilities#user-content-Launch_the_services_at_startup|xPL utilities]].
