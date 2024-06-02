@@ -85,11 +85,13 @@ WantedBy=multi-user.target
 </pre>
 
 Activate the service:
- sudo systemctl enable xpl-alert.service
- sudo service xpl-alert start
+ SERVICE='xpl-alert'
+ sudo systemctl enable $SERVICE.service
+ sudo service $SERVICE start
 
 Reboot and check:
+ SERVICE='xpl-alert'
  ps ax | grep -v grep | grep -i xpl
  ps aux | grep -i xpl | grep -v grep | sed 's/.*\/Controls\///'
  systemctl list-units --type=service --state=running | grep xpl
- service xpl-alert status
+ service $SERVICE status
