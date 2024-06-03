@@ -22,36 +22,42 @@ Elder Perl scripts are found on my [http://www.dspc.ch/xPL/ previous xPL wiki].
 Moving services require to stop them on a given device and starting them on another.
 
 Stop a service on a given device:
- su
- ll /lib/systemd/system/xpl-*
- systemctl list-units --type=service --state=running | grep xpl
- SERVICE='xpl-central'
- #
- SERVICE_DEFINITION="/lib/systemd/system/$SERVICE"
- reset
- echo -e "\n$SERVICE_DEFINITION.service\n"
- echo ; cat $SERVICE_DEFINITION.service ; echo
- systemctl stop $SERVICE
- systemctl disable $SERVICE
- #
- SERVICE_SCRIPT="/home/control/Documents/Controls/$SERVICE.pl"
- reset
- echo -e "\n$SERVICE_SCRIPT\n"
- echo ; cat $SERVICE_SCRIPT ; echo
- #
- reboot
+<pre>
+su
+ll /lib/systemd/system/xpl-*
+systemctl list-units --type=service --state=running | grep xpl
+SERVICE='xpl-central'
+DIRECTORY='central'
+
+SERVICE_DEFINITION="/lib/systemd/system/$SERVICE"
+reset
+echo -e "\n$SERVICE_DEFINITION.service\n"
+echo ; cat $SERVICE_DEFINITION.service ; echo
+systemctl stop $SERVICE
+systemctl disable $SERVICE
+
+SERVICE_SCRIPT="/home/control/Documents/Controls/$SERVICE.pl"
+reset
+echo -e "\n$SERVICE_SCRIPT\n"
+echo ; cat $SERVICE_SCRIPT ; echo
+
+reboot
+</pre>
 
 Start it on the other machine:
- su
- SERVICE='xpl-central'
- #
- SERVICE_DEFINITION="/lib/systemd/system/$SERVICE"
- ed $SERVICE_DEFINITION.service
- #
- SERVICE_SCRIPT="/home/control/Documents/Controls/$SERVICE.pl"
- ed $SERVICE_SCRIPT
- #
- chmod 775 $SERVICE_SCRIPT
- chown control:users $SERVICE_SCRIPT
- systemctl enable $SERVICE
- systemctl status $SERVICE
+<pre>
+su
+SERVICE='xpl-central'
+DIRECTORY='central'
+
+SERVICE_DEFINITION="/lib/systemd/system/$SERVICE"
+nano $SERVICE_DEFINITION.service
+
+SERVICE_SCRIPT="/home/control/Documents/Controls/$SERVICE.pl"
+nano $SERVICE_SCRIPT
+
+chmod 775 $SERVICE_SCRIPT
+chown control:users $SERVICE_SCRIPT
+systemctl enable $SERVICE
+systemctl status $SERVICE
+</pre>
