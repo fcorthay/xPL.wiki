@@ -1,0 +1,120 @@
+The central services allow to monitor the [http://en.wikipedia.org/wiki/XPL_Protocol xPL] messages and the state of the home.
+
+The <code>central</code> directory contains:
+* <code>xpl-central.pl</code>: a service monitoring all messages and sending other messages based on them 
+* <code>xpl-homeState.pl</code>: a service saving the state of the home
+
+The [https://www.perl.org/ Perl] scripts require the <code>libxml-simple-perl</code> library:
+ sudo apt install -y libxml-simple-perl
+
+= Central control =
+
+The central service monitors all [http://en.wikipedia.org/wiki/XPL_Protocol xPL] messages.
+Based on a configuration file, it sends further home control commands.
+An application would be to send a command turning on a given light upon reception of a clock tick of a given time of the day.
+
+== Configuration file ==
+
+The home state information is stored in an [https://en.wikipedia.org/wiki/XML XML] file.
+The following example shows a possible content of <code>/home/control/Controls/xPL/central/state.xml</code>:
+<pre>
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+  possible actions:
+    messageType_source_target_class_name1_value1_name2_value2="messageType target class name1=value1 name2=value2"
+    messageType_source_target_class_name1_value1_name2_value2="messageType target class name1=value1 name2=value2|messageType target class name1=value1 name2=value2"
+    messageType_source_target_class_name1_value1_name2_value2="messageType target class name1=value1 name2=value2|sleep 100 ms|messageType target class name1=value1 name2=value2"
+  usage of the space character:
+    xpl-cmnd_any_any_test.spaces_text_hello.x20boy="xpl-cmnd any test.spaces text=hi&#x20;pa"
+-->
+<actions>
+  <pingPong
+    xpl-cmnd_any_any_pingPong.basic_message_ping="xpl-trig * pingPong.basic message=pong"
+  />
+   <eib
+    xpl-trig_any_any_eib.basic_group_01.01.001_data_0x00="xpl-cmnd dspc-state.home state.basic command=update room=study level=lights object=ceiling value=off"
+    xpl-trig_any_any_eib.basic_group_01.01.001_data_0x01="xpl-cmnd dspc-state.home state.basic command=update room=study level=lights object=ceiling value=on"
+    xpl-trig_any_any_eib.basic_group_01.01.002_data_0x00="xpl-cmnd dspc-state.home state.basic command=update room=study level=lights object=stand value=off"
+    xpl-trig_any_any_eib.basic_group_01.01.002_data_0x01="xpl-cmnd dspc-state.home state.basic command=update room=study level=lights object=stand value=on"
+    xpl-cmnd_any_any_state.basic_command_set_room_study_level_lights_object_ceiling_value_off="xpl-cmnd dspc-eib.home eib.basic group=1/1/1 data=0x00"
+    xpl-cmnd_any_any_state.basic_command_set_room_study_level_lights_object_ceiling_value_on="xpl-cmnd dspc-eib.home eib.basic group=1/1/1 data=0x01"
+    xpl-cmnd_any_any_state.basic_command_set_room_study_level_lights_object_stand_value_off="xpl-cmnd dspc-eib.home eib.basic group=1/1/2 data=0x00"
+    xpl-cmnd_any_any_state.basic_command_set_room_study_level_lights_object_stand_value_on="xpl-cmnd dspc-eib.home eib.basic group=1/1/2 data=0x01"
+  />
+</actions>
+</pre>
+
+The comments in the beginning of the file show the structure of the rules. Each line defines a pattern which, compared to an incoming xPL message, can trigger one or more other messages. The format of these rules has been defined in order to allow to write one per line. If a parameter of a message to be sent contains a space character, that character has to be replaced by an underscore.
+
+The rules are grouped in parts such as pingPong and eib in the preceeding example. This has no effect in the interpretation of the commands: it's only purpose is to structure the XML file and to allow commenting out parts of the configuration items or adding comments in the file.
+
+The configuration file is read anew each time a new xPL message arrives. This allows to edit and update the rules without having to stop and restart the xPL central device. 
+
+== Central control script ==
+
+Test the script:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/central/xpl-central.pl -h
+ $SCRIPTS_BASE_DIR/central/xpl-central.pl -vn home
+
+In another terminal window, monitor the xPL messages:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/central/xpl-monitor.pl -vf
+
+In another terminal window, modify a value:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c pingPong.basic message=ping
+
+= Home state =
+
+The [http://en.wikipedia.org/wiki/XPL_Protocol xPL] home state device stores the current state of different devices
+such as lights, shutters, etc…
+This information can be retrieved by clients such as [https://en.wikipedia.org/wiki/Web_2.0 web 2.0] pages
+in order to display the proper state of the devices to be controlled.
+
+The state update is best controlled with the help of the [[install central|central xPL device]].
+
+== Home state information ==
+
+The home state information is stored in an [https://en.wikipedia.org/wiki/XML XML] file.
+It is categorised in 4 hierarchy levels:
+* the ''room''
+* the ''kind'', such as <code>lights</code>, <code>shutters</code>, etc…
+* the ''object'': an object of the kind given by an identifier, such as <code>table</code> for the lamp above the table
+* the ''value'', such as <code>on</code> or <code>off</code>
+
+The following example shows a possible content of <code>/home/control/Documents/Controls/state.xml</code>:
+ <?xml version="1.0" encoding="ISO-8859-1"?>
+ <state>
+   <lounge name="lights" center="off" entry="off" stand="off" table="off" />
+   <lounge name="shutters" center="up" east="up" west="up" />
+   <lounge name="audio" balance="0" power="on" mute="off" source="CD" surround="stereoSub" volume="50" />
+   <lounge name="screen" aspect="43" input="RGB" power="on" />
+   <study name="lights" ceiling="off" stand="off" />
+   <study name="shutters" window="louvresDown" />
+   <study name="audio" balance="0" source="CD" power="off" volume="30" />
+ </state>
+
+The home state information is both updated and queried with the help of [https://en.wikipedia.org/wiki/XPL_Protocol#Protocol xPL messages].
+
+== Home state script ==
+
+Test the script:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/central/xpl-homeState.pl -h
+ $SCRIPTS_BASE_DIR/central/xpl-homeState.pl -vn home
+
+In another terminal window, modify a value:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -d state.basic room=study kind=lights object=ceiling value=on command=update
+ $SCRIPTS_BASE_DIR/xpl-send.pl -v -c state.basic room=study kind=lights object=ceiling command=ask
+ cat $SCRIPTS_BASE_DIR/central/state.xml  | grep 'study.*lights'
+
+Modify a value and trigger an action:
+ $SCRIPTS_BASE_DIR/xpl-send.pl -v -c state.basic room=study kind=lights object=ceiling value=off command=set
+ cat $SCRIPTS_BASE_DIR/state.xml | grep 'study.*lights'
+Additionally to updating the state file, this command can be used by the [[install central|central xPL device]] to actually turn off the light.
+
+= Launching the services at startup =
+
+Launching these audio-video services at startup us done similarly to the [[utilities#user-content-Launch_the_services_at_startup|xPL utilities]].
