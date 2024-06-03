@@ -36,7 +36,7 @@ echo ; cat $SERVICE_DEFINITION.service ; echo
 systemctl stop $SERVICE
 systemctl disable $SERVICE
 
-SERVICE_SCRIPT="/home/control/Documents/Controls/$SERVICE.pl"
+SERVICE_SCRIPT="/home/control/Controls/xPL/$DIRECTORY/$SERVICE.pl"
 reset
 echo -e "\n$SERVICE_SCRIPT\n"
 echo ; cat $SERVICE_SCRIPT ; echo
@@ -53,11 +53,12 @@ DIRECTORY='central'
 SERVICE_DEFINITION="/lib/systemd/system/$SERVICE"
 nano $SERVICE_DEFINITION.service
 
-SERVICE_SCRIPT="/home/control/Documents/Controls/$SERVICE.pl"
+SERVICE_SCRIPT="/home/control/Controls/xPL/$DIRECTORY/$SERVICE.pl"
 nano $SERVICE_SCRIPT
 
 chmod 775 $SERVICE_SCRIPT
 chown control:users $SERVICE_SCRIPT
 systemctl enable $SERVICE
+systemctl start $SERVICE
 systemctl status $SERVICE
 </pre>
