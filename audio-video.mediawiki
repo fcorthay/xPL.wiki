@@ -50,6 +50,8 @@ In another terminal window, send the commands:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
  $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c screen.basic power=on input=hdmi4
 
+One can send multiple commands in a single xPL message, but the order of the commands is not necessarily respected.
+
 = Launching the services at startup =
 
 Launching these audio-video services at startup us done similarly to the [[utilities#user-content-Launch_the_services_at_startup|xPL utilities]].
