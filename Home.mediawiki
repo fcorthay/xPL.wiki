@@ -55,6 +55,7 @@ nano /lib/systemd/system/$SERVICE.service
 SERVICE_SCRIPT="/home/control/Controls/xPL/$DIRECTORY/$SERVICE.pl"
 nano $SERVICE_SCRIPT
 
+ls -l $SERVICE_SCRIPT
 chmod 775 $SERVICE_SCRIPT
 chown control:users $SERVICE_SCRIPT
 systemctl enable $SERVICE
