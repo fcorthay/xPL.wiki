@@ -1,11 +1,25 @@
 The central services allow to monitor the [http://en.wikipedia.org/wiki/XPL_Protocol xPL] messages and the state of the home.
 
 The <code>central</code> directory contains:
+* <code>xpl-clock.pl</code>, <code>xpl-clock.py</code>: a central clock which provides one tick every minute
 * <code>xpl-central.pl</code>: a service monitoring all messages and sending other messages based on them 
 * <code>xpl-homeState.pl</code>: a service saving the state of the home
 
 The [https://www.perl.org/ Perl] scripts require the <code>libxml-simple-perl</code> library:
  sudo apt install -y libxml-simple-perl
+
+= Central clock =
+
+The central clock emits a message every minute giving the information of the hour and the minute.
+
+Test it:
+ su control
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/utilities/xpl-clock.py -h
+ $SCRIPTS_BASE_DIR/utilities/xpl-clock.py -v
+ exit
+
+It can be used to automate controls based on the day time.
 
 = Central control =
 
