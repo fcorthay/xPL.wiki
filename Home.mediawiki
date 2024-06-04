@@ -50,8 +50,7 @@ su
 SERVICE='xpl-central'
 DIRECTORY='central'
 
-SERVICE_DEFINITION="/lib/systemd/system/$SERVICE"
-nano $SERVICE_DEFINITION.service
+nano /lib/systemd/system/$SERVICE.service
 
 SERVICE_SCRIPT="/home/control/Controls/xPL/$DIRECTORY/$SERVICE.pl"
 nano $SERVICE_SCRIPT
