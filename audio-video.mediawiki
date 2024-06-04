@@ -39,6 +39,15 @@ With this, requests can be made from a terminal (replace pre-shared key and IP a
  curl -s -w "\n" -H "X-Auth-PSK: 1234" -H "Content-Type: application/json" -d '{"id": 20, "method": "setPowerStatus", "version": "1.0", "params": [{"status": true}]}' http://192.168.1.100/sony/system
  curl -s -w "\n" -H "X-Auth-PSK: 1234" -H "Content-Type: application/json" -d '{"id": 20, "method": "setPlayContent", "version": "1.0", "params": [{uri: "extInput:hdmi?port=1"}]}' http://192.168.1.100/sony/avContent
 
+Test the control:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/audio-video/xpl-screen-bravia.pl -h
+ $SCRIPTS_BASE_DIR/utilities/xpl-screen-bravia.pl -v
+
+In another terminal wondow, send the commands:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c screen.basic power=off input=hdmi4
+
 = Launching the services at startup =
 
 Launching these audio-video services at startup us done similarly to the [[utilities#user-content-Launch_the_services_at_startup|xPL utilities]].
