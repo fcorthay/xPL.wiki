@@ -36,8 +36,8 @@ From there (replace <i>1234</i> by your personal key):
 
 With this, requests can be made from a terminal (replace pre-shared key and IP address with your settings):
  curl -s -w "\n" -H "Content-Type: application/json" -d '{"version": "1.0", "id": 20, "method": "getMethodTypes", "params": [""]}' http://192.168.1.100/sony/system
- curl -s -w "\n" -H "X-Auth-PSK: 1234" -H "Content-Type: application/json" -d '{"id": 21, "method": "setPowerStatus", "version": "1.0", "params": [{"status": true}]}' http://192.168.1.100/sony/system
- curl -s -w "\n" -H "X-Auth-PSK: 1234" -H "Content-Type: application/json" -d '{"id": 22, "method": "setPlayContent", "version": "1.0", "params": [{uri: "extInput:hdmi?port=1"}]}' http://192.168.1.100/sony/avContent
+ curl -s -w "\n" -H "X-Auth-PSK: 1234" -H "Content-Type: application/json" -d '{"version": "1.0", "id": 21, "method": "setPowerStatus", "params": [{"status": true}]}' http://192.168.1.100/sony/system
+ curl -s -w "\n" -H "X-Auth-PSK: 1234" -H "Content-Type: application/json" -d '{"version": "1.0", "id": 22, "method": "setPlayContent", "params": [{uri: "extInput:hdmi?port=1"}]}' http://192.168.1.100/sony/avContent
 
 == Control script ==
 
@@ -46,9 +46,9 @@ Test the control:
  $SCRIPTS_BASE_DIR/audio-video/xpl-screen-bravia.pl -h
  $SCRIPTS_BASE_DIR/utilities/xpl-screen-bravia.pl -v
 
-In another terminal wondow, send the commands:
+In another terminal window, send the commands:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c screen.basic power=off input=hdmi4
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c screen.basic power=on input=hdmi4
 
 = Launching the services at startup =
 
