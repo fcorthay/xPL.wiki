@@ -3,6 +3,7 @@ Some general purpose services can show handy in a home control system.
 The <code>utilities</code> directory contains:
 * <code>xpl-alert.pl</code> : a service emitting audio alerts on demand
 * <code>xpl-actions.pl</code> : the ability to launch commands with an xPL command
+* <code>xpl-dawnDusk.pl</code> : a service emitting a message at dawn, sunrise, sunset and dusk
 
 = Audio alerts =
 
@@ -49,6 +50,22 @@ The command is meant to execute some action.
 In the python version,
 the terminal outputs of the commands are logged in the files specified by the <code>logFile</code> parameter:
  cat /tmp/xpl-actions.log
+
+
+= Dawn and dusk =
+
+Test the service:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/utilities/xpl-dawnDusk.pl -h
+ $SCRIPTS_BASE_DIR/utilities/xpl-dawnDusk.pl -v
+
+In another terminal window:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.py -vf
+
+In a further terminal window:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c dawnDusk.basic command=status query=all
 
 = Launch the services at startup =
 
