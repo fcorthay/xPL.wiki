@@ -16,7 +16,7 @@ Test it:
  su control
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
  $SCRIPTS_BASE_DIR/utilities/xpl-clock.py -h
- $SCRIPTS_BASE_DIR/utilities/xpl-clock.py -v
+ $SCRIPTS_BASE_DIR/utilities/xpl-clock.py -vn home
  exit
 
 It can be used to automate controls based on the day time.
