@@ -43,8 +43,8 @@ Test the service:
 
 In another terminal window:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -d dspc-actions.Persephone -c actions.basic command=ls.bash
- $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -d dspc-actions.Persephone -c actions.basic command=ls.bash directory=/home
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c actions.basic command=ls.bash
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c actions.basic command=ls.bash directory=/home
 
 The command is meant to execute some action.
 In the python version,
