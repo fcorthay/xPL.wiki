@@ -69,7 +69,7 @@ The configuration file is read anew each time a new xPL message arrives. This al
 Test the script:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
  $SCRIPTS_BASE_DIR/central/xpl-central.pl -h
- $SCRIPTS_BASE_DIR/central/xpl-central.pl -vn home
+ $SCRIPTS_BASE_DIR/central/xpl-central.pl -v
 
 In another terminal window, monitor the xPL messages:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
