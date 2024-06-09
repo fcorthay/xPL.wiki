@@ -1,4 +1,9 @@
-The xPL infrastructure allows me to control the music played in the different rooms and the state of the lounge screen.
+The xPL infrastructure allows me to control the music played in the different rooms and the state of the lounge audio/video.
+
+The <code>audio-video</code> directory contains:
+* <code>xpl-snapcast.py</code> : allowing to control the multiroom audio
+* <code>xpl-screen-bravia.pl</code> : for the control of a plasma screen
+* <code>xpl-avController-denon.pl</code> : for the control of a Denon A/V receiver
 
 = Multiroom audio =
 
@@ -49,6 +54,33 @@ Test the control:
 In another terminal window, send the commands:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
  $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c screen.basic power=on input=hdmi4
+
+One can send multiple commands in a single xPL message, but the order of the commands is not necessarily respected.
+
+= Denon A/V controller =
+
+Denon audio-video controllers can be controlled via their [https://assets.denon.com/documentmaster/us/avr-3808ciserialprotocol_ver520a.pdf RS232 or Telnet API].
+
+For the [https://en.wikipedia.org/wiki/Telnet Telnet] connection, the [https://www.perl.org/ Perl] script
+requires the library [http://search.cpan.org/~jrogers/Net-Telnet-3.04/lib/Net/Telnet.pm Net::Telnet] :
+ perl -MFile::Find=find -MFile::Spec::Functions -Tlw -e 'find { wanted => sub { print canonpath $_ if /\.pm\z/ }, no_chdir => 1 }, @INC' 2> /dev/null | grep -i telnet
+ apt install libnet-telnet-perl
+
+The Telnet control requires the amplifier's IP address and the control port (for me : 50000).
+Adapt this in the script.
+
+== Control script ==
+
+Test the control:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/audio-video/xpl-avController-Denon.pl -h
+ $SCRIPTS_BASE_DIR/utilities/xpl-avController-Denon.pl -n loungeAmp -v
+
+In another terminal window, send the commands:
+ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -d dspc-ampDenon.loungeAmp -c media.basic power=on
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -d dspc-ampDenon.loungeAmp -c media.basic power=off
+ $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -d dspc-ampDenon.loungeAmp -c media.basic power=on volume=50
 
 One can send multiple commands in a single xPL message, but the order of the commands is not necessarily respected.
 
