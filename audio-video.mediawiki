@@ -67,14 +67,15 @@ requires the library [http://search.cpan.org/~jrogers/Net-Telnet-3.04/lib/Net/Te
  apt install libnet-telnet-perl
 
 The Telnet control requires the amplifier's IP address and the control port (for me : 50000).
-Adapt this in the script.
+Setup the IP address with the remote control : <code>menu > manual setup > network setup > detail</code>.
+Adapt the values in the script.
 
 == Control script ==
 
 Test the control:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
  $SCRIPTS_BASE_DIR/audio-video/xpl-avController-Denon.pl -h
- $SCRIPTS_BASE_DIR/utilities/xpl-avController-Denon.pl -n loungeAmp -v
+ $SCRIPTS_BASE_DIR/audio-video/xpl-avController-denon.pl -n loungeAmp -v
 
 In another terminal window, send the commands:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
