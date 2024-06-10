@@ -21,7 +21,7 @@ Test the control:
  $SCRIPTS_BASE_DIR/audio-video/xpl-snapcast.py -h
  $SCRIPTS_BASE_DIR/utilities/xpl-snapcast.py -v
 
-In another terminal wondow, send the commands:
+In another terminal window, send the commands:
  SCRIPTS_BASE_DIR=/home/control/Controls/xPL
  $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c snapcast.basic client=* command=volume level=50
  $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c snapcast.basic client=* command=mute
@@ -66,9 +66,9 @@ requires the library [http://search.cpan.org/~jrogers/Net-Telnet-3.04/lib/Net/Te
  perl -MFile::Find=find -MFile::Spec::Functions -Tlw -e 'find { wanted => sub { print canonpath $_ if /\.pm\z/ }, no_chdir => 1 }, @INC' 2> /dev/null | grep -i telnet
  apt install libnet-telnet-perl
 
-The Telnet control requires the amplifier's IP address and the control port (for me : 50000).
-Setup the IP address with the remote control : <code>menu > manual setup > network setup > detail</code>.
-Adapt the values in the script.
+The Telnet control requires the amplifier's IP address.
+Setup this address with the remote control : <code>menu > manual setup > network setup > detail</code>.
+Adapt the address in the script.
 
 == Control script ==
 
