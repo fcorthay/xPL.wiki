@@ -1,0 +1,94 @@
+The [https://mystrom.ch myStrom] devices start operating on a standalone Wi-Fi network.
+Once connected to a device, one can set it up to join a local Wi-Fi network.
+This being done, the devices are accessed via the [https://api.mystrom.ch/ myStrom REST API].
+
+= Mystrom button =
+
+The button is characterized by its [https://en.wikipedia.org/wiki/MAC_address MAC address]
+which, on the older devices, is found on the back of it.
+The first 3&nbsp;bytes are the [https://en.wikipedia.org/wiki/Organizationally_unique_identifier Organizationally Unique Identifier] (OUI)
+which can be <code>5c:cf:7f</code> or <code>bc:ff:4d</code>,
+and the last 3&nbsp;bytes are the device's identifier.
+In the example to come, this identifier will be <code>0c:c6:d1</code>, which has to be updated in each case.
+
+== Local Wi-Fi ==
+
+In order to work in the home, the button has to be connected to the local Wi-Fi.
+
+=== Using the app ===
+
+Start the app.
+Ask to add a new button and follow the instructions.
+
+=== From a computer ===
+
+Install ARP scanning tool:
+<pre>
+sudo apt install -y arp-scan
+</pre>
+
+To discover the [https://mystrom.ch/wifi-button/ myStrom button], press on it until it starts to blink.
+On a computer with a Wi-Fi interface, find its startup network:
+<pre>
+nmcli dev wifi
+</pre>
+You should discover a network with [https://en.wikipedia.org/wiki/Service_set_(802.11_network) Service Set IDentifier] (SSID)
+<code>my-button-0CC6D1</code>.
+
+&nbsp;
+
+Change your Wi-Fi network to that one and check your [https://en.wikipedia.org/wiki/IP_address IP address]:
+<pre>
+ifconfig | grep ^w
+ifconfig wlp1s0
+</pre>
+Your IP address should be <code>192.168.254.2</code>.
+
+&nbsp;
+
+Get info from the button:
+<pre>
+curl -i -X GET http://192.168.254.1/api/v1/info
+</pre>
+
+Specify the network the button has to join (adapt <code>network_name</code> and <code>password</code>):
+<pre>
+curl -i -X POST -d '{"ssid":"network_name", "passwd":"password"}' http://192.168.254.1/api/v1/connect
+</pre>
+The button will join the local network and the network with SSID <code>my-button-0CC6D1</code> will disappear.
+
+== Button setup ==
+
+Login back to your local Wi-Fi network and find the button:
+<pre>
+BUTTON_OUI='5c:cf:7f'
+sudo arp-scan -l | grep $BUTTON_OUI
+BUTTON_OUI='bc:ff:4d'
+sudo arp-scan -l | grep $BUTTON_OUI
+
+BUTTON_ID=0c:c6:d1
+sudo arp-scan -l | grep $BUTTON_ID
+
+BUTTON_IP=`sudo arp-scan -l | grep $BUTTON_OUI:$BUTTON_ID | sed -e 's/\s.*//'` && echo $BUTTON_IP
+ping -c 1 $BUTTON_IP
+arp -n | grep $BUTTON_ID
+curl -X GET http://$BUTTON_IP/api/v1/info && echo
+curl -X GET http://$BUTTON_IP/api/v1/device && echo
+</pre>
+
+Setup button actions:
+<pre>
+SERVER_IP=192.168.1.4
+SERVER_PORT=8080
+curl --location --request POST "http://$BUTTON_IP/api/v1/action/single" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button?id=$BUTTON_ID&key=single"
+curl --location --request POST "http://$BUTTON_IP/api/v1/action/double" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button?id=$BUTTON_ID&key=double"
+curl --location --request POST "http://$BUTTON_IP/api/v1/action/long" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button?id=$BUTTON_ID&key=long"
+curl --location --request POST "http://$BUTTON_IP/api/v1/action/touch" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button?id=$BUTTON_ID&key=touch"
+</pre>
+
+Check button actions:
+<pre>
+curl --location --request GET "http://$BUTTON_IP/api/v1/action/single" && echo
+curl --location --request GET "http://$BUTTON_IP/api/v1/action/double" && echo
+curl --location --request GET "http://$BUTTON_IP/api/v1/action/long" && echo
+</pre>
