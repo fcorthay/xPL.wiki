@@ -1,0 +1,7 @@
+Lights an blinds control is the heart of a home control system.
+
+= KNX =
+
+One of the most widespread systems is [https://www.knx.org/ Konnex] (KNX), having evolved from the former European Installation Bus (EIB).
+The most common connection system makes use of a twisted pair (TP) which carries power and signalling.
+Yet KNX signalling can also be exchanged over powerline (PL), radio frequency (RF) and Ethernet Industrial Protocol (IP).
