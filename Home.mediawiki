@@ -1,5 +1,9 @@
 [https://en.wikipedia.org/wiki/XPL_Protocol '''xPL'''] is an open protocol intended to permit the control and monitoring of home automation devices.
 
+The documentation and the scripts found here have been tested on [https://www.linux.org/ Linux].
+They can function on little machines such as the [https://www.raspberrypi.com/ Raspberry Pi] (RPi).
+As the scripts are coded in [https://www.perl.org/ Perl] and [https://www.python.org/ Python], they also should work on macOS and Windows.
+
 = Services =
 
 Install the xPL system:
