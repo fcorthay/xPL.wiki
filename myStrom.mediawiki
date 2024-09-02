@@ -59,6 +59,9 @@ The button will join the local network and the network with SSID <code>my-button
 
 == Button setup ==
 
+The button rapidly goes into sleep mode as it runs on batteries.
+It has to be activated, by a 2&nbsp;second button press for example, in order to respond to accesses and requests.
+
 Login back to your local Wi-Fi network and find the button:
 <pre>
 BUTTON_OUI='5c:cf:7f'
@@ -92,3 +95,11 @@ curl --location --request GET "http://$BUTTON_IP/api/v1/action/single" && echo
 curl --location --request GET "http://$BUTTON_IP/api/v1/action/double" && echo
 curl --location --request GET "http://$BUTTON_IP/api/v1/action/long" && echo
 </pre>
+
+With this the button :
+* acts as an HTTP REST server to provide device specific information
+* acts as an HTTP REST client to sent requests when it is being activated
+
+== REST server ==
+
+The next step is to implement an HTTP REST server to receive the button requests upon press and to forward the in the form of xPL messages.
