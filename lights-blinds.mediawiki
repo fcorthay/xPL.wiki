@@ -1,7 +1,19 @@
-Lights an blinds control is the heart of a home control system.
+Lights and blinds control is the heart of a home control system.
+Many different brands provide the ability to control lights, blinds and many other appliances within a home.
 
 = KNX =
 
 One of the most widespread systems is [https://www.knx.org/ Konnex] (KNX), having evolved from the former European Installation Bus (EIB).
 The most common connection system makes use of a twisted pair (TP) which carries power and signalling.
 Yet KNX signalling can also be exchanged over powerline (PL), radio frequency (RF) and Ethernet Industrial Protocol (IP).
+
+= Philips Hue =
+
+[https://www.philips-hue.com Philips Hue] mainly controls lights from buttons or a mobile application.
+Devices connect either via a [https://en.wikipedia.org/wiki/Zigbee Zigbee] mesh to an Ethernet bridge or can be controlled via Bluetooth.
+
+= myStrom =
+
+Additionally to allow to build an ecosystem with its buttons, sensors, switches, lights and mobile applications,
+[https://mystrom.ch/ myStrom] allows to control devices from other brands.
+Its [https://api.mystrom.ch/ REST API] allows to integrate buttons and lights over Wi-Fi in an [[myStrom|xPL]] environment.
