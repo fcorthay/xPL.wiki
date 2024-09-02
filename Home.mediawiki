@@ -62,3 +62,10 @@ systemctl enable $SERVICE
 systemctl start $SERVICE
 systemctl status $SERVICE
 </pre>
+
+= Checking the services =
+
+Check the status of the xPL services:
+<pre>
+systemctl list-units --type=service | grep \ xpl-
+</pre>
