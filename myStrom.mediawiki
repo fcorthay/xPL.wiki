@@ -85,10 +85,10 @@ Setup button actions:
 <pre>
 SERVER_IP=192.168.1.5
 SERVER_PORT=8002
-curl --location --request POST "http://$BUTTON_IP/api/v1/action/single" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button?id=$BUTTON_ID&key=single"
-curl --location --request POST "http://$BUTTON_IP/api/v1/action/double" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button?id=$BUTTON_ID&key=double"
-curl --location --request POST "http://$BUTTON_IP/api/v1/action/long" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button?id=$BUTTON_ID&key=long"
-curl --location --request POST "http://$BUTTON_IP/api/v1/action/touch" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button?id=$BUTTON_ID&key=touch"
+curl --location --request POST "http://$BUTTON_IP/api/v1/action/single" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/single"
+curl --location --request POST "http://$BUTTON_IP/api/v1/action/double" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/double"
+curl --location --request POST "http://$BUTTON_IP/api/v1/action/long" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/long"
+curl --location --request POST "http://$BUTTON_IP/api/v1/action/touch" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/touch"
 </pre>
 
 Check button actions:
@@ -102,6 +102,27 @@ With this the button :
 * acts as an HTTP REST server to provide device specific information
 * acts as an HTTP REST client to sent requests when it is being activated
 
-== REST server ==
+= HTTP service =
 
-The next step is to implement an HTTP REST server to receive the button requests upon press and to forward the in the form of xPL messages.
+The next step is to implement an HTTP server to receive the button requests upon press and to forward the in the form of xPL messages.
+it is found as <code>lights-blinds/xpl-mystrom.py</code>.
+
+First start the server with :
+<pre>
+lights-blinds/xpl-mystrom.py
+</pre>
+
+It can be tested in a web browser with the URL (adapt server and port) :
+<pre>
+http://192.168.1.5:8002/myStrom/button/0c:c6:d1/single
+</pre>
+
+It can also be tested in a terminal window (adapt server and port) :
+<pre>
+curl -X GET 'http://192.168.1.5:8002/myStrom/button/0c:c6:d1/double'
+curl -X POST 'http://192.168.1.5:8002/myStrom/button/0c:c6:d1/double'
+</pre>
+
+And obviously also directly from a myStrom button.
+
+All these accesses fire an xPL message which can be monitored by <code>xPL-base/xpl-monitor.py</code>.
