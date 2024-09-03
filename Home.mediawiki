@@ -24,7 +24,7 @@ Elder Perl scripts are found on my [http://www.dspc.ch/xPL/ previous xPL wiki].
 
 = Moving the services =
 
-Moving services require to stop them on a given device and starting them on another.
+Moving services requires to stop them on a given device and starting them on another.
 
 Stop a service on a given device:
 <pre>
