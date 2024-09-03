@@ -11,6 +11,7 @@ Install the xPL system:
 * [[XPL hub|the hub and test scripts]]
 * [[utilities]]
 * [[lights-blinds|lights and blinds control]]
+** [[myStrom|myStrom buttons integration]]
 * [[audio-video|audio/video devices control]]
 * [[central|central services]]
 
