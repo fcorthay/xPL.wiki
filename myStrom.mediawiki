@@ -126,3 +126,6 @@ curl -X POST 'http://192.168.1.5:8002/myStrom/button/0c:c6:d1/double'
 And obviously also directly from a myStrom button.
 
 All these accesses fire an xPL message which can be monitored by <code>xPL-base/xpl-monitor.py</code>.
+
+The service can be automatically launched at power-up in a manner similar to
+the xPL [[utilities#launch-the-services-at-startup|alert service]]
