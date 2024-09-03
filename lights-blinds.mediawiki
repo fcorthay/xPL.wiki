@@ -16,4 +16,4 @@ Devices connect either via a [https://en.wikipedia.org/wiki/Zigbee Zigbee] mesh 
 
 Additionally to allow to build an ecosystem with its buttons, sensors, switches, lights and mobile applications,
 [https://mystrom.ch/ myStrom] allows to control devices from other brands.
-Its [https://api.mystrom.ch/ REST API] allows to integrate buttons and lights over Wi-Fi in an [[myStrom|xPL]] environment.
+Its [https://api.mystrom.ch/ REST API] allows to integrate buttons and lights over Wi-Fi with the [[myStrom|myStrom xPL]] service.
