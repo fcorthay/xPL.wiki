@@ -60,7 +60,9 @@ The button will join the local network and the network with SSID <code>my-button
 == Button setup ==
 
 The button rapidly goes into sleep mode as it runs on batteries.
-It has to be activated, by a 2&nbsp;second button press for example, in order to respond to accesses and requests.
+It has to be activated in order to respond to accesses and requests This is done:
+* by a 2&nbsp;second button press for a button
+* by removing and reinserting a battery for a button+
 
 Login back to your local Wi-Fi network and find the button:
 <pre>
@@ -81,8 +83,8 @@ curl -X GET http://$BUTTON_IP/api/v1/device && echo
 
 Setup button actions:
 <pre>
-SERVER_IP=192.168.1.4
-SERVER_PORT=8080
+SERVER_IP=192.168.1.5
+SERVER_PORT=8002
 curl --location --request POST "http://$BUTTON_IP/api/v1/action/single" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button?id=$BUTTON_ID&key=single"
 curl --location --request POST "http://$BUTTON_IP/api/v1/action/double" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button?id=$BUTTON_ID&key=double"
 curl --location --request POST "http://$BUTTON_IP/api/v1/action/long" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button?id=$BUTTON_ID&key=long"
