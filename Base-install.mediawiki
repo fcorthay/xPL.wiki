@@ -1,58 +1,82 @@
 = Git =
 
 Check if git is already installed:
- which git
+<pre>
+which git
+</pre>
 
 if not, install it:
- sudo apt install -y git
+<pre>
+sudo apt install -y git
+</pre>
 
 = Setup for Perl =
 
 == Locales ==
 
 If using [https://www.perl.org/ Perl] scripts, specify locales by editing <code>/etc/default/locale</code>:
- LANG=C.UTF-8
- LC_ALL=C
+<pre>
+LANG=C.UTF-8
+LC_ALL=C
+</pre>
 
 Test it:
- perl -e exit
+<pre>
+perl -e exit
+</pre>
 
 == Scripts documentation ==
 
 Install the necessary package for the documentation of Perl scripts:
- sudo apt install perl-doc
+<pre>
+sudo apt install perl-doc
+</pre>
 
 == Library for finding Ethernet interfaces ==
 
 Install the Perl library to find the Ethernet interfaces:
- sudo apt install libio-interface-perl
+<pre>
+sudo apt install libio-interface-perl
+</pre>
 
 Lookup the existing interfaces on the computer:
- perl -MIO::Interface::Simple '-E say $_->address for grep { $_->is_running && defined $_->address } IO::Interface::Simple->interfaces'
+<pre>
+perl -MIO::Interface::Simple '-E say $_->address for grep { $_->is_running && defined $_->address } IO::Interface::Simple->interfaces'
+</pre>
 
 = Setup for Python =
 
 Install <code>pip</code> (Python Installs Packages), the Python package manager:
- sudo apt install -y python3-pip
+<pre>
+sudo apt install -y python3-pip
+</pre>
 
 == Network interfaces ==
 
 Install <code>netifaces</code> globally to get access to a list of the network interfaces:
- sudo apt install -y python3-netifaces
+<pre>
+sudo apt install -y python3-netifaces
+</pre>
 
-Install <code>netifaces</code> locally:
- pip3 install netifaces
+Or install <code>netifaces</code> locally:
+<pre>
+pip3 install netifaces
+</pre>
 
 = Control user =
 
 The xPL scripts are meant to be run by a user other than <code>root</code>.
 Add the <code>control</code> user:
- sudo useradd -m -g users -G users,dialout,audio -s /bin/bash control
- sudo passwd control
+<pre>
+sudo useradd -m -g users -G users,dialout,audio -s /bin/bash control
+sudo passwd control
+</pre>
 
 Install the scripts:
-  su control
-  mkdir ~/Controls
-  cd ~/Controls
-  git clone https://github.com/fcorthay/xPL.git
-  exit
+<pre>
+su control
+mkdir ~/Controls
+cd ~/Controls
+git clone https://github.com/fcorthay/xPL.git
+exit
+</pre>
