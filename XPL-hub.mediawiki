@@ -11,26 +11,34 @@ The <code>xPL-base</code> directory contains:
 == Perl hub and utilities ==
 
 Launch the hub:
- su control
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/xPL-base/xpl-hub.pl -h
- $SCRIPTS_BASE_DIR/xPL-base/xpl-hub.pl -vl /tmp/xpl-hub.log
+<pre>
+su control
+SCRIPTS_BASE_DIR=~/Controls/xPL
+$SCRIPTS_BASE_DIR/xPL-base/xpl-hub.pl -h
+$SCRIPTS_BASE_DIR/xPL-base/xpl-hub.pl -vl /tmp/xpl-hub.log
+</pre>
 
 Monitor xPL messages: open a second terminal window and:
- su control
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.pl -h
- $SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.pl -vf
+<pre>
+su control
+SCRIPTS_BASE_DIR=~/Controls/xPL
+$SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.pl -h
+$SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.pl -vf
+</pre>
 
 Send a message: open a third terminal window and:
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/xPL-base/xpl-send.pl -h
- $SCRIPTS_BASE_DIR/xPL-base/xpl-send.pl -vc hbeat.end world=hello
+<pre>
+SCRIPTS_BASE_DIR=~/Controls/xPL
+$SCRIPTS_BASE_DIR/xPL-base/xpl-send.pl -h
+$SCRIPTS_BASE_DIR/xPL-base/xpl-send.pl -vc hbeat.end world=hello
+</pre>
 
 You should see the corresponding <code>world=hello</code> message in the second terminal window.
 
 The hub also logs the connected clients:
- cat /tmp/xpl-hub.log
+<pre>
+cat /tmp/xpl-hub.log
+</pre>
 
 If it works, stop all the running xPL scripts.
 
@@ -75,14 +83,18 @@ WantedBy=multi-user.target
 </pre>
 
 Activate the service:
- sudo systemctl enable xpl-hub.service
- sudo service xpl-hub start
+<pre>
+sudo systemctl enable xpl-hub.service
+sudo service xpl-hub start
+</pre>
 
 Reboot and check:
- ps ax | grep -v grep | grep -i xpl
- ps aux | grep -i xpl | grep -v grep | sed 's/.*\/Controls\///'
- systemctl list-units --type=service --state=running | grep xpl
- service xpl-hub status
+<pre>
+ps ax | grep -v grep | grep -i xpl
+ps aux | grep -i xpl | grep -v grep | sed 's/.*\/Controls\///'
+systemctl list-units --type=service --state=running | grep xpl
+service xpl-hub status
+</pre>
 
 == Ubuntu with upstart ==
 
@@ -90,8 +102,10 @@ On Ubuntu with [http://upstart.ubuntu.com/ upstart], the sequencing can base on 
 
 Because of this, one has to allow the members of group <code>users</code> to emit events without typing-in a password.
 To do so, edit <code>/etc/sudoers</code> and add:
- # Allow users to emit upstart events
- %users ALL=(ALL) NOPASSWD:/sbin/initctl
+<pre>
+# Allow users to emit upstart events
+%users ALL=(ALL) NOPASSWD:/sbin/initctl
+</pre>
 
 In order to have the system launch the xPL hub, edit <code>/etc/init/xpl-hub.conf</code>:
 <pre>
@@ -135,13 +149,17 @@ exec $SCRIPTS_DIR/$SCRIPT_NAME $PARAMETERS
 Once the xPL hub has been launched, the <code> xpl-hub_started</code> event is emiited.
 
 Test launching the daemon:
- service xpl-hub start
- service xpl-hub status
+<pre>
+service xpl-hub start
+service xpl-hub status
+</pre>
 
 Reboot the machine and check for the daemon:
- service xpl-hub status
- ps ax | grep -v grep | grep -i xpl
- initctl list | grep xpl
+<pre>
+service xpl-hub status
+ps ax | grep -v grep | grep -i xpl
+initctl list | grep xpl
+</pre>
 
 == Mac OS ==
 
@@ -175,9 +193,13 @@ In order to have the system launch the xPL hub, edit <code>/Library/LaunchDaemon
 </pre>
 
 Launch the daemon:
- launchctl load /Library/LaunchDaemons/xpl-hub.plist
- launchctl list | grep -i xpl
+<pre>
+launchctl load /Library/LaunchDaemons/xpl-hub.plist
+launchctl list | grep -i xpl
+</pre>
 
 Reboot the Mac and check for the daemon:
- ps ax | grep -v grep | grep -i xpl
- launchctl list | grep -i xpl
+<pre>
+ps ax | grep -v grep | grep -i xpl
+launchctl list | grep -i xpl
+</pre>
