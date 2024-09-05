@@ -10,62 +10,83 @@ The <code>utilities</code> directory contains:
 The audio alerts are simply sounds being played on request.
 
 Make sure that the control user has access to the audio output:
- groups control
- sudo usermod -G audio control
+<pre>
+groups control
+sudo usermod -G audio control
+</pre>
 
 Test playing a sound:
- # su control
- aplay -l
- SOUND_FILES_LOCATION='/home/control/Controls/xPL/utilities/sounds'
- aplay $SOUND_FILES_LOCATION/ring.wav
+<pre>
+# su control
+aplay -l
+SOUND_FILES_LOCATION='~/Controls/xPL/utilities/sounds'
+aplay $SOUND_FILES_LOCATION/ring.wav
+</pre>
 
 The command <code>aplay</code> only deals with <code>.wav</code> files.
 If one wants to work with other file formats, an option is <code>aplay</code>:
- sudo apt install -y ffmpeg
- ffplay -nodisp -autoexit -loglevel quiet $SOUND_FILES_LOCATION/eurovision.mp3
+<pre>
+sudo apt install -y ffmpeg
+ffplay -nodisp -autoexit -loglevel quiet $SOUND_FILES_LOCATION/eurovision.mp3
+</pre>
 In that case, the configuration item <code>playCommand</code> has to be adapted.
 
 Test the service:
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/utilities/xpl-alert.pl -h
- $SCRIPTS_BASE_DIR/utilities/xpl-alert.pl -v
+<pre>
+SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+$SCRIPTS_BASE_DIR/utilities/xpl-alert.pl -h
+$SCRIPTS_BASE_DIR/utilities/xpl-alert.pl -v
+</pre>
 
 In another window, send the command:
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/xpl-send.py -v -c alert.basic command=play soundFile=ring.wav
+<pre>
+SCRIPTS_BASE_DIR=/home/control/Controls/xPL
+$SCRIPTS_BASE_DIR/xpl-send.py -v -c alert.basic command=play soundFile=ring.wav
+</pre>
 
 = Launch commands =
 
 Test the service:
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/utilities/xpl-actions.py -h
- $SCRIPTS_BASE_DIR/utilities/xpl-actions.py -v
+<pre>
+SCRIPTS_BASE_DIR=~/Controls/xPL
+$SCRIPTS_BASE_DIR/utilities/xpl-actions.py -h
+$SCRIPTS_BASE_DIR/utilities/xpl-actions.py -v
+</pre>
 
 In another terminal window:
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c actions.basic command=ls.bash
- $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c actions.basic command=ls.bash directory=/home
+<pre>
+SCRIPTS_BASE_DIR=~/Controls/xPL
+$SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c actions.basic command=ls.bash
+$SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c actions.basic command=ls.bash directory=/home
+</pre>
 
 The command is meant to execute some action.
 In the python version,
 the terminal outputs of the commands are logged in the files specified by the <code>logFile</code> parameter:
- cat /tmp/xpl-actions.log
-
+<pre>
+cat /tmp/xpl-actions.log
+</pre>
 
 = Dawn and dusk =
 
 Test the service:
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/utilities/xpl-dawnDusk.pl -h
- $SCRIPTS_BASE_DIR/utilities/xpl-dawnDusk.pl -v
+<pre>
+SCRIPTS_BASE_DIR=~/Controls/xPL
+$SCRIPTS_BASE_DIR/utilities/xpl-dawnDusk.pl -h
+$SCRIPTS_BASE_DIR/utilities/xpl-dawnDusk.pl -v
+</pre>
 
 In another terminal window:
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.py -vf
+<pre>
+SCRIPTS_BASE_DIR=~/Controls/xPL
+$SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.py -vf
+</pre>
 
 In a further terminal window:
- SCRIPTS_BASE_DIR=/home/control/Controls/xPL
- $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c dawnDusk.basic command=status query=all
+<pre>
+SCRIPTS_BASE_DIR=~/Controls/xPL
+$SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c dawnDusk.basic command=status query=all
+</pre>
 
 = Launch the services at startup =
 
