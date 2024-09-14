@@ -41,7 +41,7 @@ $SCRIPTS_BASE_DIR/utilities/xpl-alert.pl -v
 In another window, send the command:
 <pre>
 SCRIPTS_BASE_DIR=/home/control/Controls/xPL
-$SCRIPTS_BASE_DIR/xpl-send.py -v -c alert.basic command=play soundFile=ring.wav
+$SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c alert.basic command=play soundFile=ring.wav
 </pre>
 
 = Launch commands =
