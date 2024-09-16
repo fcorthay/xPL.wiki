@@ -110,8 +110,8 @@ it is found as <code>lights-blinds/xpl-mystrom.py</code>.
 
 First start the server with :
 <pre>
-SCRIPTS_BASE_DIR=~/Controls/xPL
-$SCRIPTS_BASE_DIR/lights-blinds/xpl-mystrom.py
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/lights-blinds/xpl-mystrom.py
 </pre>
 
 It can be tested in a web browser with the URL (adapt server and port) :
