@@ -13,24 +13,24 @@ The <code>xPL-base</code> directory contains:
 Launch the hub:
 <pre>
 su control
-SCRIPTS_BASE_DIR=~/Controls/xPL
-$SCRIPTS_BASE_DIR/xPL-base/xpl-hub.pl -h
-$SCRIPTS_BASE_DIR/xPL-base/xpl-hub.pl -vl /tmp/xpl-hub.log
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-hub.pl -h
+$XPL_BASE_DIR/xPL-base/xpl-hub.pl -vl /tmp/xpl-hub.log
 </pre>
 
 Monitor xPL messages: open a second terminal window and:
 <pre>
 su control
-SCRIPTS_BASE_DIR=~/Controls/xPL
-$SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.pl -h
-$SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.pl -vf
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-monitor.pl -h
+$XPL_BASE_DIR/xPL-base/xpl-monitor.pl -vf
 </pre>
 
 Send a message: open a third terminal window and:
 <pre>
-SCRIPTS_BASE_DIR=~/Controls/xPL
-$SCRIPTS_BASE_DIR/xPL-base/xpl-send.pl -h
-$SCRIPTS_BASE_DIR/xPL-base/xpl-send.pl -vc hbeat.end world=hello
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -h
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -vc hbeat.end world=hello
 </pre>
 
 You should see the corresponding <code>world=hello</code> message in the second terminal window.
@@ -46,7 +46,7 @@ If it works, stop all the running xPL scripts.
 
 The Python hub works similarly to the Perl hub.
 The scripts can be mixed (e.g. Perl hub and Python monitor).
-Only the Python scripts terminate with <code>.py</code> (e.g. <code>$SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.py</code> instead of <code>$SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.pl</code>).
+Only the Python scripts terminate with <code>.py</code> (e.g. <code>$XPL_BASE_DIR/xPL-base/xpl-monitor.py</code> instead of <code>$XPL_BASE_DIR/xPL-base/xpl-monitor.pl</code>).
 
 = Launch the hub at startup =
 
