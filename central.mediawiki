@@ -72,7 +72,7 @@ The configuration file is read anew each time a new xPL message arrives. This al
 
 Test the script:
 <pre>
-XPL_BASE_DIR=/~/Controls/xPL
+XPL_BASE_DIR=~/Controls/xPL
 $XPL_BASE_DIR/central/xpl-central.pl -h
 $XPL_BASE_DIR/central/xpl-central.pl -v
 </pre>
