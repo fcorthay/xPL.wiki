@@ -105,7 +105,7 @@ With this the button :
 
 = HTTP service =
 
-The next step is to implement an HTTP server to receive the button requests upon press and to forward the in the form of xPL messages.
+The [[central|central services]] implement an HTTP server to receive the button requests upon press and to forward the in the form of xPL messages.
 it is found as <code>lights-blinds/xpl-mystrom.py</code>.
 
 First start the server with :
