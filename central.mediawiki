@@ -157,6 +157,30 @@ The HTTP protocol contains various methods, out of which:
 * <B>DELETE</B> allows clients to delete a resource
 For home control purposes, we will concentrate on reading (GET) and updating (PUT) values.
 
+== REST script ==
+
+Test the REST script:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/central/xpl-rest.py -v
+</pre>
+
+This starts a web server on port <code>8002</code>.
+The port can be chosen via the command-line parameter <code>p</code> or <code>httpPort</code>.
+
+It can be tested in a web browser with the URL (adapt server and port):
+</pre>
+http://192.168.1.5:8002/myStrom/button/012345/single
+</pre>
+
+In another terminal window, modify a value:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-send.py -v -d state.basic room=study kind=lights object=ceiling value=on command=update
+$XPL_BASE_DIR/xpl-send.pl -v -c state.basic room=study kind=lights object=ceiling command=ask
+cat $XPL_BASE_DIR/central/state.xml  | grep 'study.*lights'
+</pre>
+
 = Launching the services at startup =
 
 Launching these audio-video services at startup us done similarly to the [[utilities#user-content-Launch_the_services_at_startup|xPL utilities]].
