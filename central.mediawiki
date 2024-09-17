@@ -145,6 +145,18 @@ cat $XPL_BASE_DIR/state.xml | grep 'study.*lights'
 </pre>
 Additionally to updating the state file, this command can be used by the [[install central|central xPL device]] to actually turn off the light.
 
+= REST interface =
+
+A [https://en.wikipedia.org/wiki/REST Representational State Transfer] (REST) interface allows to get information or to set values
+via a Hypertext Transfer Protocol [https://en.wikipedia.org/wiki/HTTP HTTP] communication link.
+The HTTP protocol contains various methods, out of which:
+* <B>GET</B> allows clients to read information
+* <B>POST</B> allows clients to create a resource
+* <B>PUT</B> allows clients to update a resource's value
+* <B>PATCH</B> allows clients to update a part of a resource's value
+* <B>DELETE</B> allows clients to delete a resource
+For home control purposes, we will concentrate on reading (GET) and updating (PUT) values.
+
 = Launching the services at startup =
 
 Launching these audio-video services at startup us done similarly to the [[utilities#user-content-Launch_the_services_at_startup|xPL utilities]].
