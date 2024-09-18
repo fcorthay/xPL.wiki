@@ -12,6 +12,7 @@ Install the xPL system:
 * [[utilities]]
 * [[lights-blinds|lights and blinds control]]
 ** [[myStrom|myStrom buttons integration]]
+** [[Flic-Button|Flic Button integration]]
 * [[audio-video|audio/video devices control]]
 * [[central|central services]]
 
