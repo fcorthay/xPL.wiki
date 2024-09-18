@@ -105,13 +105,14 @@ With this the button :
 
 = HTTP service =
 
-The [[central|central services]] implement an HTTP server to receive the button requests upon press and to forward the in the form of xPL messages.
-it is found as <code>lights-blinds/xpl-mystrom.py</code>.
+The [[central#rest-interface|xPL REST interface]] implements an HTTP server
+to receive the button requests upon press and to forward the in the form of xPL messages.
+it is found as <code>central/xpl-rest.py</code>.
 
-First start the server with :
+If the service is not already running, start it with :
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
-$XPL_BASE_DIR/lights-blinds/xpl-mystrom.py
+$XPL_BASE_DIR/lights-blinds/xpl-rest.py
 </pre>
 
 It can be tested in a web browser with the URL (adapt server and port) :
