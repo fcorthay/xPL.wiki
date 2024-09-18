@@ -130,5 +130,5 @@ And obviously also directly from a myStrom button.
 
 All these accesses fire an xPL message which can be monitored by <code>xPL-base/xpl-monitor.py</code>.
 
-The service can be automatically launched at power-up in a manner similar to
-the xPL [[utilities#launch-the-services-at-startup|alert service]]
+The [[central#central-control|xPL central control]] service allows to automatically send further xPL commands
+based on the reception of the xPL REST button message.
