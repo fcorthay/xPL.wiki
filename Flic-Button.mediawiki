@@ -1,0 +1,42 @@
+= Button setup =
+
+== Phone as a hub ==
+
+Install the [https://flic.io/start flic app], and register and log in.
+
+Start the app.
+In the <code>phone</code> tab, add a button and follow the instructions.
+
+Click on the button.
+Press on the gear icon to get its Bluetooth address : it can be used as an identifier on the HTTP request.
+
+Select the actions (adapt):
+* Push -> Advanced -> Internet Request
+** Type: <code>Put</code>
+** URL: <code>http://192.168.1.5:8002/flic/button/781E7E/single</code>
+** Validate certificates : off
+* Double push : same as push with URL terminating with <code>double</code> instead of <code>single</code>
+* Hold : same same again but with <code>long</code>
+
+= HTTP service =
+
+The [[central#rest-interface|xPL REST interface]] implements an HTTP server
+to receive the button requests upon press and to forward the in the form of xPL messages.
+it is found as <code>central/xpl-rest.py</code>.
+
+If the service is not already running, start it with :
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/lights-blinds/xpl-rest.py
+</pre>
+
+Press on the configured button and check if is properly sends HTTP requests :
+<pre>
+cat /tmp/xpl-rest.log | tail -n 10
+</pre>
+
+Based on the button actions, the REST server fires an xPL message
+which can be observed with [[XPL-hub#perl-hub-and-utilities|xPL-monitor]].
+
+The [[central#central-control|xPL central control]] service allows to automatically send further xPL commands
+based on the reception of the xPL REST button message.
