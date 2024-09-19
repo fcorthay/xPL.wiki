@@ -33,15 +33,15 @@ In that case, the configuration item <code>playCommand</code> has to be adapted.
 
 Test the service:
 <pre>
-SCRIPTS_BASE_DIR=/home/control/Controls/xPL
-$SCRIPTS_BASE_DIR/utilities/xpl-alert.pl -h
-$SCRIPTS_BASE_DIR/utilities/xpl-alert.pl -v
+XPL_BASE_DIR=/home/control/Controls/xPL
+$XPL_BASE_DIR/utilities/xpl-alert.pl -h
+$XPL_BASE_DIR/utilities/xpl-alert.pl -v
 </pre>
 
 In another window, send the command:
 <pre>
-SCRIPTS_BASE_DIR=/home/control/Controls/xPL
-$SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c alert.basic command=play soundFile=ring.wav
+XPL_BASE_DIR=/home/control/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-send.py -v -c alert.basic command=play soundFile=ring.wav
 </pre>
 
 = Push notifications =
@@ -58,20 +58,34 @@ TOPIC='myTopic'
 curl -d 'my first message' ntfy.sh/$TOPIC
 </pre>
 
-= Launch commands =
-
-Test the service:
+Test the service (adapt topic name):
 <pre>
-SCRIPTS_BASE_DIR=~/Controls/xPL
-$SCRIPTS_BASE_DIR/utilities/xpl-actions.py -h
-$SCRIPTS_BASE_DIR/utilities/xpl-actions.py -v
+TOPIC='myTopic'
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/utilities/xpl-notify.py -h
+$XPL_BASE_DIR/utilities/xpl-notify.py -T $TOPIC -v
 </pre>
 
 In another terminal window:
 <pre>
-SCRIPTS_BASE_DIR=~/Controls/xPL
-$SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c actions.basic command=ls.bash
-$SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c actions.basic command=ls.bash directory=/home
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-send.py -v -c notify.basic message='Hi'
+</pre>
+
+= Launch commands =
+
+Test the service:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/utilities/xpl-actions.py -h
+$XPL_BASE_DIR/utilities/xpl-actions.py -v
+</pre>
+
+In another terminal window:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-send.py -v -c actions.basic command=ls.bash
+$XPL_BASE_DIR/xPL-base/xpl-send.py -v -c actions.basic command=ls.bash directory=/home
 </pre>
 
 The command is meant to execute some action.
@@ -85,21 +99,21 @@ cat /tmp/xpl-actions.log
 
 Test the service:
 <pre>
-SCRIPTS_BASE_DIR=~/Controls/xPL
-$SCRIPTS_BASE_DIR/utilities/xpl-dawnDusk.pl -h
-$SCRIPTS_BASE_DIR/utilities/xpl-dawnDusk.pl -v
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/utilities/xpl-dawnDusk.pl -h
+$XPL_BASE_DIR/utilities/xpl-dawnDusk.pl -v
 </pre>
 
 In another terminal window:
 <pre>
-SCRIPTS_BASE_DIR=~/Controls/xPL
-$SCRIPTS_BASE_DIR/xPL-base/xpl-monitor.py -vf
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-monitor.py -vf
 </pre>
 
 In a further terminal window:
 <pre>
-SCRIPTS_BASE_DIR=~/Controls/xPL
-$SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c dawnDusk.basic command=status query=all
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-send.py -v -c dawnDusk.basic command=status query=all
 </pre>
 
 = Launch the services at startup =
