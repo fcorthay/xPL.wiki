@@ -188,24 +188,6 @@ Check the log:
 cat /tmp/xpl-rest.log | tail -n 10
 </pre>
 
-= Push notifications =
-
-[https://ntfy.sh/ ntfy] is a simple publish-subscribe notification service.
-It is basically served on <code>ntfy.sh</code>, but it is also possible to self-host the service.
-
-= Launching the services at startup =
-
-Launching these audio-video services at startup us done similarly to the [[utilities#user-content-Launch_the_services_at_startup|xPL utilities]].
-
-Start by installing the phone app or by running the [https://ntfy.sh/app web app].
-Create a topic or subscribe to if if you have already created one.
-
-Send your first notification (adapt topic name):
-<pre>
-TOPIC='myTopic'
-curl -d 'my first message' ntfy.sh/$TOPIC
-</pre>
-
 = Launching the services at startup =
 
 Launching these audio-video services at startup us done similarly to the [[utilities#user-content-Launch_the_services_at_startup|xPL utilities]].
