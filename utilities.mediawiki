@@ -44,6 +44,20 @@ SCRIPTS_BASE_DIR=/home/control/Controls/xPL
 $SCRIPTS_BASE_DIR/xPL-base/xpl-send.py -v -c alert.basic command=play soundFile=ring.wav
 </pre>
 
+= Push notifications =
+
+[https://ntfy.sh/ ntfy] is a simple publish-subscribe notification service.
+It is basically served on <code>ntfy.sh</code>, but it is also possible to self-host the service.
+
+Start by installing the phone app or by running the [https://ntfy.sh/app web app].
+Create a topic or subscribe to if if you have already created one.
+
+Send your first notification (adapt topic name):
+<pre>
+TOPIC='myTopic'
+curl -d 'my first message' ntfy.sh/$TOPIC
+</pre>
+
 = Launch commands =
 
 Test the service:
