@@ -157,9 +157,9 @@ The HTTP protocol contains various methods, out of which:
 * <B>DELETE</B> allows clients to delete a resource
 For home control purposes, we will concentrate on reading (GET) and updating (PUT) values.
 
-== REST home state interface <i>Still in development</i> ==
+== REST home state interface ==
 
-The REST interface allows to interact with the [[central#user-content-Home_state|home state]].
+The REST interface allows to interact with the [[central#Home_state|home state]].
 A <code>GET</code> request can be used to get the state of a device (light, shutter, amplifier, ...).
 A <code>PUT</code> request can be used to set the state of a device.
 
@@ -175,7 +175,7 @@ $XPL_BASE_DIR/central/xpl-rest.py -v
 </pre>
 
 This starts a web server on port <code>8002</code>.
-The port can be chosen via the command-line parameter <code>p</code> or <code>httpPort</code>.
+The port can be chosen via the command-line parameter <code>-p</code> or <code>--httpPort</code>.
 
 Check what can be controlled:
 <pre>
@@ -187,6 +187,17 @@ Control a device (adapt):
 <pre>
 curl -X PUT 'http://192.168.1.5:8002/home/study/lights/ceiling/on'
 </pre>
+
+It is also possible to use a <code>GET</code> request for this.
+The idea is to allow to control the device from a web browser using the same URL.
+
+Ask for an object's state (adapt):
+<pre>
+curl -X GET 'http://192.168.1.5:8002/home/study/lights/ceiling'
+</pre>
+
+The reply is in HTML form.
+With this, the status can be obtained by typing the URL in a web browser.
 
 == REST button interface ==
 
