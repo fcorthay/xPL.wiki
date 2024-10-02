@@ -199,6 +199,10 @@ curl -X GET 'http://192.168.1.5:8002/home/study/lights/ceiling'
 The reply is in HTML form.
 With this, the status can be obtained by typing the URL in a web browser.
 
+<b>Caveat</b>: when accessing this service from a script embedded in another web page, one has to use <code>xpl-rest-cors.py</code>,
+which uses a [https://en.wikipedia.org/wiki/Cross-origin_resource_sharing Cross-Origin Resource Sharing] (CORS) mechanism
+to bypass the [https://en.wikipedia.org/wiki/Same-origin_policy Same-Origin Policy] (SOP).
+
 == REST button interface ==
 
 Wi-Fi buttons such as [[myStrom]] or [[Flic Button|Flic]] send HTML requests when pressed.
