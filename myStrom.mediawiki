@@ -64,28 +64,38 @@ It has to be activated in order to respond to accesses and requests This is done
 * by a 2&nbsp;second button press for a button
 * by removing and reinserting a battery for a button+
 
-Login back to your local Wi-Fi network and find the button:
+Login back to your local Wi-Fi network:
+
+Check the name of your wireless interface and adapt <code>WIFI_INTERFACE</code>:
+<pre>
+sudo ifconfig
+
+WIFI_INTERFACE='wlo1'
+</pre>
+
+Find the button:
 <pre>
 BUTTON_OUI='5c:cf:7f'
-sudo arp-scan -l | grep $BUTTON_OUI
 BUTTON_OUI='bc:ff:4d'
 sudo arp-scan -l | grep $BUTTON_OUI
 
-BUTTON_ID=0c:c6:d1
-sudo arp-scan -l | grep $BUTTON_ID
+BUTTON_MAC_ADDRESS=`sudo arp-scan -lI $WIFI_INTERFACE 2>/dev/null | grep $BUTTON_OUI | sed -e 's/\t/ /g' | cut -d ' ' -f 2`
+echo "Button MAC address is $BUTTON_MAC_ADDRESS"
 
-BUTTON_IP=`sudo arp-scan -l | grep $BUTTON_OUI:$BUTTON_ID | sed -e 's/\s.*//'` && echo $BUTTON_IP
-ping -c 1 $BUTTON_IP
-arp -n | grep $BUTTON_ID
-curl -X GET http://$BUTTON_IP/api/v1/info && echo
-curl -X GET http://$BUTTON_IP/api/v1/device && echo
+BUTTON_IP_ADDRESS=`sudo arp-scan -lI $WIFI_INTERFACE 2>/dev/null | grep $BUTTON_MAC_ADDRESS | sed -e 's/\t/ /g' | cut -d ' ' -f 1`
+echo "Button IP address is $BUTTON_IP_ADDRESS"
+
+ping -c 4 $BUTTON_IP_ADDRESS
+arp -n | grep $BUTTON_IP_ADDRESS
+curl -X GET http://$BUTTON_IP_ADDRESS/api/v1/info && echo
+curl -X GET http://$BUTTON_IP_ADDRESS/api/v1/device && echo
 </pre>
 
 Setup button actions:
 <pre>
 SERVER_IP=192.168.1.5
 SERVER_PORT=8002
-BUTTON_ID=0CC6D1
+BUTTON_ID=`echo $BUTTON_MAC_ADDRESS | tr -d ':' | tr '[:lower:]' '[:upper:]' | cut -c 7-`
 curl --location --request POST "http://$BUTTON_IP/api/v1/action/single" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/single"
 curl --location --request POST "http://$BUTTON_IP/api/v1/action/double" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/double"
 curl --location --request POST "http://$BUTTON_IP/api/v1/action/long" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/long"
