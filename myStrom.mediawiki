@@ -164,8 +164,24 @@ Check the [[myStrom#user-content-From_a_computer|explanation for a switch]] abov
 
 == Test the switch ==
 
-Search for the button's IP address:
+Search for the switch's IP address:
 <pre>
-BUTTON_OUI='b4:8a:0a'
-sudo arp-scan -l 2>/dev/null | grep $BUTTON_OUI
+SWITCH_MAC_ADDRESS='b4:8a:0a:af:d1:d8'
+sudo arp-scan -l 2>/dev/null | grep $SWITCH_MAC_ADDRESS
+SWITCH_IP_ADDRESS=`sudo arp-scan -l 2>/dev/null | grep $SWITCH_MAC_ADDRESS | sed -e 's/\t/ /g' | cut -d ' ' -f 1`
+echo "Switch \"$SWITCH_MAC_ADDRESS\" IP address is $SWITCH_IP_ADDRESS"
+</pre>
+
+Search for the switch's settings:
+<pre>
+curl -g "http://$SWITCH_IP_ADDRESS/api/v1/monitor" && echo
+</pre>
+
+Play with the switch:
+<pre>
+curl -g "http://$SWITCH_IP_ADDRESS/relay?state=1"
+curl -g "http://$SWITCH_IP_ADDRESS/relay?state=0"
+curl -g "http://$SWITCH_IP_ADDRESS/toggle" && echo
+curl -g --request POST "http://$SWITCH_IP_ADDRESS/timer?mode=toggle&time=5"
+curl -g "http://$SWITCH_IP_ADDRESS/report" && echo
 </pre>
