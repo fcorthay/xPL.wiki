@@ -142,3 +142,22 @@ All these accesses fire an xPL message which can be monitored by <code>xPL-base/
 
 The [[central#central-control|xPL central control]] service allows to automatically send further xPL commands
 based on the reception of the xPL REST button message.
+
+= Mystrom switch =
+
+In order to work in the home, the button has to be connected to the local Wi-Fi.
+
+Look on the back of the switch and find its MAC address.
+Here we will use the address <code>B48A0AAFD1D8</code>.
+The [https://standards-oui.ieee.org/ Organizationally Unique Identifier] (OUI) <code>B4-8A-0A</code> is attributed to [https://www.espressif.com/ Espressif].
+
+== Connect to wi-fi ==
+
+=== Using the app ===
+
+Start the app.
+Ask to add a new switch and follow the instructions.
+
+=== Using a computer ===
+
+Check the explanation [[#user-content-From_a_computer]].
