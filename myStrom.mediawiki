@@ -160,4 +160,12 @@ Ask to add a new switch and follow the instructions.
 
 === Using a computer ===
 
-Check the explanation [[#user-content-From_a_computer]].
+Check the [[myStrom#user-content-From_a_computer|explanation for a switch]] above.
+
+== Test the switch ==
+
+Search for the button's IP address:
+<pre>
+BUTTON_OUI='b4:8a:0a'
+sudo arp-scan -l 2>/dev/null | grep $BUTTON_OUI
+</pre>
