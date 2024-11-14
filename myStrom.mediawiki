@@ -167,10 +167,10 @@ Check the [[myStrom#user-content-From_a_computer|explanation for a switch]] abov
 Search for the switch's IP address:
 <pre>
 SWITCH_MAC_ADDRESS='b4:8a:0a:af:d1:d8'
-sudo arp-scan -l 2>/dev/null | grep $SWITCH_MAC_ADDRESS
 SWITCH_IP_ADDRESS=`sudo arp-scan -l 2>/dev/null | grep $SWITCH_MAC_ADDRESS | sed -e 's/\t/ /g' | cut -d ' ' -f 1`
 echo "Switch \"$SWITCH_MAC_ADDRESS\" IP address is $SWITCH_IP_ADDRESS"
 </pre>
+One might have to repeat the process to get the IP address.
 
 Search for the switch's settings:
 <pre>
