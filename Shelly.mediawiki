@@ -1,0 +1,22 @@
+The [https://www.shelly.com Shelly] devices can be configured to join a local Wi-Fi network.
+
+= RGBW controller =
+
+Connecting to the RGBW controller with a web browser provides a page where the LED strip can be controlled intuitively.
+
+== REST API ==
+
+The REST API can be used either in a browser or a terminal.
+
+Using a browser, the URL <code>http://[ipAddress]/light/0</code> shows the status of the light.
+The URL <code>http://[ipAddress]/light/0?turn=on</code> turns the light on.
+<code>http://[ipAddress]/light/0?red=255&green=0&blue=0</code> selects the color.
+<code>http://[ipAddress]/light/0?turn=off</code> turns the light off.
+The commands can be combined.
+
+The same can be done from a terminal (adapt the address):
+<pre>
+IP_ADDRESS=192.168.1.206
+curl "http://$IP_ADDRESS/light/0?red=255&green=255&blue=0&turn=on" && echo
+curl http://$IP_ADDRESS/light/0?turn=off && echo
+</pre>
