@@ -23,3 +23,11 @@ Its [https://api.mystrom.ch/ REST API] allows to integrate buttons and lights ov
 The [https://flic.io/ Flic Buttons] are Bluetooth devices for home automation.
 They communicate over Bluetooth to a hub which can be a phone, a tablet or a [https://flic.io/flic-hubs Flic Hub].
 The hubs allows a great number of integration schemes, out of which the [https://flic.io/applications/ HTTP Request] can be used to integrate Flic Buttons to the [[flic|xPL REST]] service.
+
+= Shelly =
+
+[https://www.shelly.com/ Shelly] provides relay and dimmer switches (including LED strips controllers), bulbs
+and a controller with a  configurable display.
+Devices connect via Bluetooth, Wi-Fi, wired Ethernet and Z-Wave.
+They are controlled via an app, a web page or a [https://shelly-api-docs.shelly.cloud/ REST API].
+The [[Shelly|xPL REST]] service uses the REST API.
