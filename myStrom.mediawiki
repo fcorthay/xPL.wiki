@@ -2,7 +2,7 @@ The [https://mystrom.ch myStrom] devices start operating on a standalone Wi-Fi n
 Once connected to a device, one can set it up to join a local Wi-Fi network.
 This being done, the devices are accessed via the [https://api.mystrom.ch/ myStrom REST API].
 
-= Mystrom button =
+= Button =
 
 The button is characterized by its [https://en.wikipedia.org/wiki/MAC_address MAC address]
 which, on the older devices, is found on the back of it.
@@ -143,7 +143,7 @@ All these accesses fire an xPL message which can be monitored by <code>xPL-base/
 The [[central#central-control|xPL central control]] service allows to automatically send further xPL commands
 based on the reception of the xPL REST button message.
 
-= Mystrom switch =
+= Switch =
 
 In order to work in the home, the button has to be connected to the local Wi-Fi.
 
