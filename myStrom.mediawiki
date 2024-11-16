@@ -167,12 +167,26 @@ Check the [[myStrom#user-content-From_a_computer|explanation for a switch]] abov
 Search for the switch's IP address:
 <pre>
 SWITCH_MAC_ADDRESS='b4:8a:0a:af:d1:d8'
-SWITCH_IP_ADDRESS=`sudo arp-scan -l 2>/dev/null | grep $SWITCH_MAC_ADDRESS | sed -e 's/\t/ /g' | cut -d ' ' -f 1`
+SWITCH_IP_ADDRESS=''
+while [ -z "$SWITCH_IP_ADDRESS" ] ; do
+  echo -n '.'
+  SWITCH_IP_ADDRESS=`sudo arp-scan -l 2>/dev/null | grep $SWITCH_MAC_ADDRESS`
+done
+echo
+SWITCH_IP_ADDRESS=`echo $SWITCH_IP_ADDRESS | sed -e 's/\t/ /g' | cut -d ' ' -f 1`
 echo "Switch \"$SWITCH_MAC_ADDRESS\" IP address is $SWITCH_IP_ADDRESS"
+ping -c 1 $SWITCH_IP_ADDRESS > /dev/null
 </pre>
-One might have to repeat the process to get the IP address.
+One needs the <code>while</code> loop as the device isn't always found.
 
 &nbsp;
+
+The ending <code>ping</code> command makes sure that the IP address is found in the ARP table.
+With this, one can examine the device with:
+<pre>
+arp -n | grep $SWITCH_MAC_ADDRESS
+ip neighbour | grep $SWITCH_MAC_ADDRESS
+</pre>
 
 Search for the switch's settings:
 <pre>
