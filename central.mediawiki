@@ -4,7 +4,7 @@ The <code>central</code> directory contains:
 * <code>xpl-clock.pl</code>, <code>xpl-clock.py</code>: a central clock which provides one tick every minute
 * <code>xpl-central.pl</code>: a service monitoring all messages and sending other messages based on them 
 * <code>xpl-homeState.pl</code>: a service saving the state of the home
-* <code>xpl-rest.py</code>: a service translating REST requests to xPL messages
+* <code>xpl-rest.py</code>, <code>xpl-rest-cors.py</code>: a service translating REST requests to xPL messages
 * <code>xpl-httpRequest.py</code>: a service translating xPL messages to HTTP requests
 
 The [https://www.perl.org/ Perl] scripts require the <code>libxml-simple-perl</code> library:
@@ -158,6 +158,14 @@ The HTTP protocol contains various methods, out of which:
 * <B>PATCH</B> allows clients to update a part of a resource's value
 * <B>DELETE</B> allows clients to delete a resource
 For home control purposes, we will concentrate on reading (GET) and updating (PUT) values.
+
+== CORS ==
+
+[https://en.wikipedia.org/wiki/Cross-origin_resource_sharing Cross-origin resource sharing] (CORS)
+is a mechanism to bypass the [https://en.wikipedia.org/wiki/Same-origin_policy same-origin policy] (SOP).
+
+If the <code>xpl-rest.py</code> script doesn't receive access to some HTTP requests,
+consider using <code>xpl-rest-cors.py</code> instead.
 
 == REST home state interface ==
 
