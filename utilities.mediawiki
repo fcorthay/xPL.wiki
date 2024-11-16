@@ -2,9 +2,9 @@ Some general purpose services can show handy in a home control system.
 
 The <code>utilities</code> directory contains:
 * <code>xpl-alert.pl</code> : a service emitting audio alerts on demand
+* <code>xpl-notify.py</code> : a service allowing to push notifications on a smartphone
 * <code>xpl-actions.pl</code> : the ability to launch commands with an xPL command
 * <code>xpl-dawnDusk.pl</code> : a service emitting a message at dawn, sunrise, sunset and dusk
-* <code>xpl-notify.py</code> : a service allowing to push notifications on a smartphone
 
 = Audio alerts =
 
@@ -47,7 +47,7 @@ $XPL_BASE_DIR/xPL-base/xpl-send.py -v -c alert.basic command=play soundFile=ring
 
 = Push notifications =
 
-[https://ntfy.sh/ ntfy] is a simple publish-subscribe notification service.
+[https://ntfy.sh/ ntfy] is a simple [https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern publish–subscribe] notification service.
 It is basically served on <code>ntfy.sh</code>, but it is also possible to self-host the service.
 
 Start by installing the phone app or by running the [https://ntfy.sh/app web app].
@@ -72,6 +72,9 @@ In another terminal window:
 XPL_BASE_DIR=~/Controls/xPL
 $XPL_BASE_DIR/xPL-base/xpl-send.py -v -c notify.basic message='Hi'
 </pre>
+
+A typical usage would be to have [[central#Central_control|xpl-central]] to send notifications on the reception of specific xPL messages
+such as a press on the doorbell button.
 
 = Launch commands =
 
@@ -116,16 +119,6 @@ In a further terminal window:
 XPL_BASE_DIR=~/Controls/xPL
 $XPL_BASE_DIR/xPL-base/xpl-send.py -v -c dawnDusk.basic command=status query=all
 </pre>
-
-= Notifications =
-
-[https://ntfy.sh/ ntfy] is a simple HTTP-based [https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern publish–subscribe] notification service.
-Installing <code>ntfy</code> on the phone or running the web app in a browser and subscribing to a topic allows to receive notifications.
-
-The <code>xpl-notify.py</code> service can be configured as to the server name and port and as to the topic
-onto which it sends a text received from an xPL messsage.
-A typical usage would be to have [[central#Central_control|xpl-central]] to send notifications on the reception of specific xPL messages
-such as a press on the doorbell button.
 
 = Launch the services at startup =
 
