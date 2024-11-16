@@ -4,6 +4,8 @@ The <code>central</code> directory contains:
 * <code>xpl-clock.pl</code>, <code>xpl-clock.py</code>: a central clock which provides one tick every minute
 * <code>xpl-central.pl</code>: a service monitoring all messages and sending other messages based on them 
 * <code>xpl-homeState.pl</code>: a service saving the state of the home
+* <code>xpl-rest.py</code>: a service translating REST requests to xPL messages
+* <code>xpl-httpRequest.py</code>: a service translating xPL messages to HTTP requests
 
 The [https://www.perl.org/ Perl] scripts require the <code>libxml-simple-perl</code> library:
 <pre>
@@ -185,15 +187,17 @@ $XPL_BASE_DIR/central/xpl-rest.py -v
 
 Control a device (adapt):
 <pre>
-curl -X PUT 'http://192.168.1.5:8002/home/study/lights/ceiling/on'
+REST_SERVER='192.168.1.5'
+REST_PORT='8002'
+curl -X PUT "http://$REST_SERVER:$REST_PORT/home/study/lights/ceiling/on"
 </pre>
 
 It is also possible to use a <code>GET</code> request for this.
 The idea is to allow to control the device from a web browser using the same URL.
 
-Ask for an object's state (adapt):
+Ask for an object's state:
 <pre>
-curl -X GET 'http://192.168.1.5:8002/home/study/lights/ceiling'
+curl -X GET "http://$REST_SERVER:$REST_PORT/home/study/lights/ceiling"
 </pre>
 
 The reply is in HTML form.
@@ -218,14 +222,17 @@ This starts a web server on port <code>8002</code>.
 
 It can be tested in a web browser with the URL (adapt server and port):
 <pre>
-http://192.168.1.5:8002/myStrom/button/012345/single
+http://192.168.1.5:8002/myStrom/button/0CC6D1/single
 </pre>
 
 It can also be tested in a terminal window (adapt server, port and button info) :
 <pre>
-curl -X GET 'http://192.168.1.5:8002/myStrom/button/234567/touch'
-curl -X POST 'http://192.168.1.5:8002/myStrom/button/456789/double'
-curl -X PUT 'http://192.168.1.5:8002/myStrom/button/678901/long'
+REST_SERVER='192.168.1.5'
+REST_PORT='8002'
+BUTTON_ID='0CC6D1'
+curl -X GET "http://$REST_SERVER:$REST_PORT/myStrom/button/$BUTTON_ID/touch"
+curl -X POST "http://$REST_SERVER:$REST_PORT/myStrom/button/$BUTTON_ID/double"
+curl -X PUT "http://$REST_SERVER:$REST_PORT/myStrom/button/$BUTTON_ID/long"
 </pre>
 And obviously also directly from a myStrom button.
 
@@ -235,6 +242,12 @@ Check the log:
 <pre>
 cat /tmp/xpl-rest.log | tail -n 10
 </pre>
+
+= HTTP requests =
+
+[[central#REST_interface|HTTP requests]] allow to control devices such as [[myStrom]] or [[Shelly]].
+
+:<i>work in progress</i>
 
 = Launching the services at startup =
 
