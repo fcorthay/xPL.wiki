@@ -257,6 +257,21 @@ cat /tmp/xpl-rest.log | tail -n 10
 
 :<i>work in progress</i>
 
+Start the xPL service:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xpl-httpRequest.pl -v
+</pre>
+
+In another terminal, send a command to a [[myStrom#Switch|myStrom switch]] (adapt server address):
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+PROTOCOL='http'
+SERVER='192.168.1.122'
+PORT=80
+$XPL_BASE_DIR/xpl-send.pl -v -c request.basic protocol=$PROTOCOL server=$SERVER port=$PORT method=get path=relay state=1
+</pre>
+
 = Launching the services at startup =
 
 Launching these audio-video services at startup us done similarly to the [[utilities#user-content-Launch_the_services_at_startup|xPL utilities]].
