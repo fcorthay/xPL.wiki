@@ -172,6 +172,8 @@ echo "Switch \"$SWITCH_MAC_ADDRESS\" IP address is $SWITCH_IP_ADDRESS"
 </pre>
 One might have to repeat the process to get the IP address.
 
+&nbsp;
+
 Search for the switch's settings:
 <pre>
 curl -g "http://$SWITCH_IP_ADDRESS/api/v1/monitor" && echo
