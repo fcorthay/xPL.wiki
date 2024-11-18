@@ -9,11 +9,11 @@ As the scripts are coded in [https://www.perl.org/ Perl] and [https://www.python
 Install the xPL system:
 * [[base install|base elements]]
 * [[XPL hub|the hub and test scripts]]
-* [[utilities]]
 * [[lights-blinds|lights and blinds control]]
 ** [[myStrom|myStrom buttons integration]]
 ** [[Flic-Button|Flic Button integration]]
 * [[audio-video|audio/video devices control]]
+* [[utilities]]
 * [[central|central services]]
 
 The xPL system does not have to be centralized.
