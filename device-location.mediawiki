@@ -21,9 +21,37 @@ Setup :
 *** <code>Push URL</code> : <code>http://</code><i><code>server_address</code></i><code>:</code><i><code>service_port</code></i><code>/</code><i><code>device_name</code></i>
 ** <code>Start recording</code> button tap
 
+The JSON data looks like:
+<pre>
+b'{
+  "messageId":109,
+  "sessionId":"50946e48-77fa-49bd-8078-d5cfd12a1a16",
+  "deviceId":"391c69b0-dc5f-4b54-b77c-f8cf16b16572",
+  "payload":[
+    {"values":
+      {
+        "bearingAccuracy":0,
+        "speedAccuracy":1.5,
+        "verticalAccuracy":1,
+        "horizontalAccuracy":17.211000442504883,
+        "speed":0.000000000000000000,
+        "bearing":0,
+        "altitude":0.0000000000,
+        "longitude":0.0000000,
+        "latitude":0.0000000
+      },
+      "name":"location",
+      "time":1000000000000000000
+    }
+  ]
+}'
+</pre>
+
+
 == GPSLogger ==
 
 [https://gpslogger.app/ GPSLogger] runs on Android only.
+It doesn't work with no GPS signal, e.g. inside some buildings.
 
 Setup :
 * <i><code>3-bar menu</code></i><code> > Logging details</code>
@@ -37,4 +65,8 @@ Setup :
 ** <code>Duration to match accuracy</code> : 60 seconds
 ** <code>Absolute time to GPS fix accuracy</code> : 120 seconds
 * <code>Simple View</code> tab
-** * <code>START LOGGING</code> button tap
+** <code>START LOGGING</code> button tap
+
+= Location service =
+
+The location service bases on [https://docs.python.org/3/library/http.server.html http.server].
