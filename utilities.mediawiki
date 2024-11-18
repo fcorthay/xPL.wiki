@@ -7,15 +7,6 @@ The <code>utilities</code> directory contains:
 * <code>xpl-dawnDusk.pl</code> : a service emitting a message at dawn, sunrise, sunset and dusk
 * <code>xpl-location.py</code> : a service receiving satellite navigation messages and updating a location file
 
-= Device location =
-
-:''under development''
-
-[https://en.wikipedia.org/wiki/Satellite_navigation Global Navigation Satellite Systems] (GNSS)
-allows to determine the geographic coordinates of a device.
-Smartphone applications such as [https://www.tszheichoi.com/sensor-logger Sensor Logger] or [https://gpslogger.app/ GPSLogger]
-allow to send GNSS data to a personal server.
-
 = Audio alerts =
 
 The audio alerts are simply sounds being played on request.
@@ -129,6 +120,21 @@ In a further terminal window:
 XPL_BASE_DIR=~/Controls/xPL
 $XPL_BASE_DIR/xPL-base/xpl-send.py -v -c dawnDusk.basic command=status query=all
 </pre>
+
+= Device location =
+
+:''under development''
+
+[https://en.wikipedia.org/wiki/Satellite_navigation Global Navigation Satellite Systems] (GNSS)
+allows to determine the geographic coordinates of a device.
+Smartphone applications such as [https://www.tszheichoi.com/sensor-logger Sensor Logger] or [https://gpslogger.app/ GPSLogger]
+allow to send GNSS data to a personal server.
+
+The [[device location]] service receives HTTP requests, sends a corresponding xPL message and stores the data in a log file.
+
+Further developments should present the locations as an HTML page and keep alive a Schmitt-trigger mechanism
+to alert when a device reaches a given distance from a reference point.
+This could be used to automatically open a garage door, for example.
 
 = Launch the services at startup =
 
