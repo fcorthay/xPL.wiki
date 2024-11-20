@@ -90,17 +90,31 @@ $XPL_BASE_DIR/utilities/xpl-location.py -v
 Start the locator app and enable recording.
 The service shows the reception of the messages.
 
-Simulate a location message (adapt):
+Simulate a Sensor Logger location message (adapt):
 <pre>
 LOCATION_SERVER='192.168.1.121'
 LOCATION_PORT='8003'
 DEVICE='FP3'
 LOCATOR_APP='sensorLogger'
 LATITUDE='46.2331'
-LONGUTUDE='7.3606'
+LONGITUDE='7.3606'
 ALTITUDE='500'
 EPOCH=`date -d '01/01/2024 01:00:00' +"%s"`
 EPOCH="${EPOCH}000000000"
-locationData="{\"messageId\":1,\"sessionId\":\"12345678\",\"deviceId\":\"12345678\",\"payload\":[{\"values\":{\"bearingAccuracy\":1,\"speedAccuracy\":1,\"verticalAccuracy\":1,\"horizontalAccuracy\":1,\"speed\":0,\"bearing\":0,\"altitude\":$ALTITUDE,\"longitude\":$LONGUTUDE,\"latitude\":$LATITUDE},\"name\":\"location\",\"time\":$EPOCH}]}"
+locationData="{\"messageId\":1,\"sessionId\":\"12345678\",\"deviceId\":\"12345678\",\"payload\":[{\"values\":{\"bearingAccuracy\":1,\"speedAccuracy\":1,\"verticalAccuracy\":1,\"horizontalAccuracy\":1,\"speed\":0,\"bearing\":0,\"altitude\":$ALTITUDE,\"longitude\":$LONGITUDE,\"latitude\":$LATITUDE},\"name\":\"location\",\"time\":$EPOCH}]}"
 curl --request POST -H 'Content-Type: application/json' -d $locationData "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE/$LOCATOR_APP"
+</pre>
+
+Simulate a GPSLogger location message (adapt):
+<pre>
+LOCATION_SERVER='192.168.1.121'
+LOCATION_PORT='8003'
+DEVICE='FP3'
+LOCATOR_APP='gpsLogger'
+LATITUDE='46.2331'
+LONGITUDE='7.3606'
+ALTITUDE='500'
+TIME=`date +"%Y-%m-%dT%H:%M:%S%:z"`
+locationData="latitude=$LATITUDE&longitude=$LONGITUDE&altitude=$ALTITUDE&time=$TIME&speed=0.0"
+curl --request POST "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE/$LOCATOR_APP?$locationData"
 </pre>
