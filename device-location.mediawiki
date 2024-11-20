@@ -71,6 +71,11 @@ Setup :
 
 Here too, the <code>gpsLogger</code> subpath provides the information about the parameters' structure.
 
+The HTTP parameters look like:
+<pre>
+latitude=0.00000000&longitude=0.00000000&altitude=0.00000000000&time=2024-01-01T01:00:00.000Z&speed=0.0
+</pre>
+
 Whilst the HTTP <code>POST</code> method should create a new resource together with its value on the server,
 the <code>PUT</code> method solely updates the value of a resource.
 
@@ -94,7 +99,7 @@ LOCATOR_APP='sensorLogger'
 LATITUDE='46.2331'
 LONGUTUDE='7.3606'
 ALTITUDE='500'
-EPOCH='1704067200'
+EPOCH=`date -d '01/01/2024 01:00:00' +"%s"`
 EPOCH="${EPOCH}000000000"
 locationData="{\"messageId\":1,\"sessionId\":\"12345678\",\"deviceId\":\"12345678\",\"payload\":[{\"values\":{\"bearingAccuracy\":1,\"speedAccuracy\":1,\"verticalAccuracy\":1,\"horizontalAccuracy\":1,\"speed\":0,\"bearing\":0,\"altitude\":$ALTITUDE,\"longitude\":$LONGUTUDE,\"latitude\":$LATITUDE},\"name\":\"location\",\"time\":$EPOCH}]}"
 curl --request POST -H 'Content-Type: application/json' -d $locationData "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE/$LOCATOR_APP"
