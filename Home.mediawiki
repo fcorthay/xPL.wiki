@@ -30,8 +30,17 @@ The xPL services are grouped in the following categories:
 ** [[audio-video#Sony Bravia Screen|Sony Bravia Screen]]
 ** [[audio-video#Denon AV controller|Denon AV controller]]
 * [[utilities]]
-** [[device-location| device location]]
+** [[utilities#Audio alerts|audio alerts]]
+** [[utilities#Push notifications|push notifications]] to a smartphone
+** [[utilities#Launch commands|scripts launcher]]
+** [[utilities#Dawn and dusk|dawn and dusk]] information
+** [[device-location|device location]]
 * [[central|central services]]
+** [[central#Central clock|central clock]] sending messages every minute
+** [[central#Central control|central control]] dispatcher
+** [[central#Home state|home state]] storage
+** [[central#REST interface|REST listener interface]]
+** [[central#HTTP requests|HTTP request sender sender]]
 
 == HTTP ports ==
 
