@@ -18,8 +18,11 @@ Setup :
 ** <code>Location</code> : on
 ** <i><code>Gear</code></i><code> > Data Streaming</code>
 *** <code>Enable HTTP Push</code> : on
-*** <code>Push URL</code> : <code>http://</code><i><code>server_address</code></i><code>:</code><i><code>service_port</code></i><code>/</code><i><code>device_name</code></i>
+*** <code>Push URL</code> : <code>http://</code><i><code>server_address</code></i><code>:</code><i><code>service_port</code></i><code>/</code><i><code>device_name</code></i><code>sensorLogger</code>
 ** <code>Start recording</code> button tap
+
+The <code>device_name</code> is obviously set to determine which smartphone (or other device) is posting the location information.
+The <code>sensorLogger</code> subpath provides the information about the posted data structure.
 
 The JSON data looks like:
 <pre>
@@ -56,8 +59,8 @@ It doesn't work with no GPS signal, e.g. inside some buildings.
 Setup :
 * <i><code>3-bar menu</code></i><code> > Logging details</code>
 ** <code>Log to custom URL</code> : on
-*** <code>URL</code> : <code>http://</code><i><code>server_address</code></i><code>:</code><i><code>service_port</code></i><code>/</code><i><code>device_name</code></i><code>?latitude=%LAT&longitude=%LON&altitude=%ALT&time=%TIME&speed=%SPD</code>
-*** <code>HTTP Method</code> : <code>GET</code>
+*** <code>URL</code> : <code>http://</code><i><code>server_address</code></i><code>:</code><i><code>service_port</code></i><code>/</code><i><code>device_name</code></i><code>/gpsLogger?latitude=%LAT&longitude=%LON&altitude=%ALT&time=%TIME&speed=%SPD</code>
+*** <code>HTTP Method</code> : <code>POST</code>
 ** <code>Performance</code>
 ** <code>Log GPS/GNSS locations</code> : on
 ** <code>Logging interval</code> : 60 seconds
@@ -66,6 +69,11 @@ Setup :
 ** <code>Absolute time to GPS fix accuracy</code> : 120 seconds
 * <code>Simple View</code> tab
 ** <code>START LOGGING</code> button tap
+
+Here too, the <code>gpsLogger</code> subpath provides the information about the parameters' structure.
+
+Whilst the HTTP <code>POST</code> method should create a new resource together with its value on the server,
+the <code>PUT</code> method solely updates the value of a resource.
 
 = Location service =
 
