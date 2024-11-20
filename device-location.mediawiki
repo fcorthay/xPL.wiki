@@ -1,5 +1,3 @@
-:''under development''
-
 [https://en.wikipedia.org/wiki/Satellite_navigation Global Navigation Satellite Systems] (GNSS)
 allows to determine the geographic coordinates of a device.
 Smartphone applications such as [https://www.tszheichoi.com/sensor-logger Sensor Logger] or [https://gpslogger.app/ GPSLogger]
@@ -78,4 +76,26 @@ the <code>PUT</code> method solely updates the value of a resource.
 
 = Location service =
 
-The location service bases on [https://docs.python.org/3/library/http.server.html http.server].
+Start the location service with:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/utilities/xpl-location.py -v
+</pre>
+
+Start the locator app and enable recording.
+The service shows the reception of the messages.
+
+Simulate a location message (adapt):
+<pre>
+LOCATION_SERVER='192.168.1.121'
+LOCATION_PORT='8003'
+DEVICE='FP3'
+LOCATOR_APP='sensorLogger'
+LATITUDE='46.2331'
+LONGUTUDE='7.3606'
+ALTITUDE='500'
+EPOCH='1704067200'
+EPOCH="${EPOCH}000000000"
+locationData="{\"messageId\":1,\"sessionId\":\"12345678\",\"deviceId\":\"12345678\",\"payload\":[{\"values\":{\"bearingAccuracy\":1,\"speedAccuracy\":1,\"verticalAccuracy\":1,\"horizontalAccuracy\":1,\"speed\":0,\"bearing\":0,\"altitude\":$ALTITUDE,\"longitude\":$LONGUTUDE,\"latitude\":$LATITUDE},\"name\":\"location\",\"time\":$EPOCH}]}"
+curl --request POST -H 'Content-Type: application/json' -d $locationData "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE/$LOCATOR_APP"
+</pre>
