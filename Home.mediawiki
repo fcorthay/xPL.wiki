@@ -6,22 +6,36 @@ As the scripts are coded in [https://www.perl.org/ Perl] and [https://www.python
 
 = Services =
 
-Install the xPL system:
-* [[base install|base elements]]
-* [[XPL hub|the hub and test scripts]]
-* [[lights-blinds|lights and blinds control]]
-** [[myStrom|myStrom buttons integration]]
-** [[Flic-Button|Flic Button integration]]
-* [[audio-video|audio/video devices control]]
-* [[utilities]]
-* [[central|central services]]
-
 The xPL system does not have to be centralized.
 It can run on separate machines in a same network.
 The different tasks can be distributed over several devices who each accomplish their own set of tasks at their specific location.
 Each of the devices need to have their own hub running.
 
-Elder Perl scripts are found on my [http://www.dspc.ch/xPL/ previous xPL wiki].
+Elder Perl service scripts are found on my [http://www.dspc.ch/xPL/ previous xPL wiki].
+
+== Base system ==
+
+The xPL system requires the following:
+* [[base install|base elements]]
+* [[XPL hub|the hub and test scripts]]
+
+== Categories ==
+
+The xPL services are grouped in the following categories:
+* [[lights-blinds|lights and blinds control]]
+** [[myStrom|myStrom buttons integration]]
+** [[Flic-Button|Flic Button integration]]
+* [[audio-video|audio/video devices control]]
+* [[utilities]]
+** [[device-location| device location]]
+* [[central|central services]]
+
+== HTTP ports ==
+
+Some services listen to specific HTTP ports:
+* [https://github.com/fcorthay/web-control home control web server], default port <code>8001</code>, transforms HTTP requests into xPL messages
+* [[central#REST interface|xpl-rest]], default port <code>8002</code>, transforms HTTP requests into xPL messages
+* [[utilities#Device location|xpl-location]], default port <code>8003</code>, transforms GPS location messages into xPL messages
 
 = Moving the services =
 
