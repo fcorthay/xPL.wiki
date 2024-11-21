@@ -132,4 +132,5 @@ curl --request POST "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE/$LOCATOR_APP
 
 == Drawing a map ==
 
+The plotting of a map is done by projecting the spherical coordinates onto a plane tangent to the earth at a specified reference point.
 Requesting for a map is done via a <code>GET</code> request.
