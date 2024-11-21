@@ -8,7 +8,7 @@ allow to send GNSS data to a personal server.
 == Sensor Logger ==
 
 [https://www.tszheichoi.com/sensor-logger Sensor Logger] runs on Android and iOS.
-It can be setup to send POST requests at the rate of 1&nbsp;per second.
+It can be setup to send <code>POST</code> requests at the rate of 1&nbsp;per second.
 Other rates require a subscription to be enabled.
 
 Setup :
@@ -81,6 +81,17 @@ the <code>PUT</code> method solely updates the value of a resource.
 
 = Location service =
 
+== Requirements ==
+
+Drawing a map requires the [https://numpy.org/ NumPy] and [] libraries.
+Install them:
+<pre>
+sudo apt install -y python3-numpy
+sudo apt install -y python3-matplotlib
+</pre>
+
+== Recording ==
+
 Start the location service with:
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
@@ -118,3 +129,7 @@ TIME=`date +"%Y-%m-%dT%H:%M:%S%:z"`
 locationData="latitude=$LATITUDE&longitude=$LONGITUDE&altitude=$ALTITUDE&time=$TIME&speed=0.0"
 curl --request POST "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE/$LOCATOR_APP?$locationData"
 </pre>
+
+== Drawing a map ==
+
+Requesting for a map is done via a <code>GET</code> request.
