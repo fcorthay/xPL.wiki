@@ -16,7 +16,7 @@ The commands can be combined.
 
 The same can be done from a terminal (adapt the address):
 <pre>
-IP_ADDRESS=192.168.1.206
+IP_ADDRESS=192.168.1.70
 curl "http://$IP_ADDRESS/light/0?red=255&green=255&blue=0&turn=on" && echo
 curl http://$IP_ADDRESS/light/0?turn=off && echo
 </pre>
