@@ -63,6 +63,16 @@ Or install <code>netifaces</code> locally:
 pip3 install netifaces
 </pre>
 
+== Plotting ==
+
+Drawing a plot requires the [https://numpy.org/ NumPy] and [https://matplotlib.org/ Matplotlib] libraries.
+Install them:
+<pre>
+sudo apt install -y python3-numpy
+sudo apt install -y python3-matplotlib
+</pre>
+
+
 = Control user =
 
 The xPL scripts are meant to be run by a user other than <code>root</code>.
