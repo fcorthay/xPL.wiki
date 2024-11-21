@@ -83,7 +83,7 @@ the <code>PUT</code> method solely updates the value of a resource.
 
 == Requirements ==
 
-Drawing a map requires the [https://numpy.org/ NumPy] and [] libraries.
+Drawing a map requires the [https://numpy.org/ NumPy] and [https://matplotlib.org/ Matplotlib] libraries.
 Install them:
 <pre>
 sudo apt install -y python3-numpy
