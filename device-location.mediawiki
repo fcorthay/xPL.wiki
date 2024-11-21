@@ -134,3 +134,13 @@ curl --request POST "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE/$LOCATOR_APP
 
 The plotting of a map is done by projecting the spherical coordinates onto a plane tangent to the earth at a specified reference point.
 Requesting for a map is done via a <code>GET</code> request.
+
+The script <code>locations/buildMap.py</code> creates a map out of the coordinates provided in a log file:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+LONGITUDE='7.3606'
+LATITUDE='46.2331'
+ALTITUDE='500'
+LOG_FILE="$XPL_BASE_DIR/utilities/locations/test.log"
+$XPL_BASE_DIR/utilities/locations/buildMap.py -x $LONGITUDE -y $LATITUDE -z $ALTITUDE -f $LOG_FILE -v
+</pre>
