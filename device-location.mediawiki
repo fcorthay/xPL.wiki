@@ -5,6 +5,10 @@ allow to send GNSS data to a personal server.
 
 = Smartphone app setup =
 
+Whilst the HTTP <code>POST</code> method should create a new resource together with its value on the server,
+the <code>PUT</code> method solely updates the value of a resource.
+This is why locator apps are configured to use a <code>POST</code> request.
+
 == Sensor Logger ==
 
 [https://www.tszheichoi.com/sensor-logger Sensor Logger] runs on Android and iOS.
@@ -76,9 +80,6 @@ The HTTP parameters look like:
 latitude=0.00000000&longitude=0.00000000&altitude=0.00000000000&time=2024-01-01T01:00:00.000Z&speed=0.0
 </pre>
 
-Whilst the HTTP <code>POST</code> method should create a new resource together with its value on the server,
-the <code>PUT</code> method solely updates the value of a resource.
-
 = Location service =
 
 == Requirements ==
@@ -145,6 +146,16 @@ LOG_FILE="$XPL_BASE_DIR/utilities/locations/test.log"
 $XPL_BASE_DIR/utilities/locations/buildMap.py -x $LONGITUDE -y $LATITUDE -z $ALTITUDE -f $LOG_FILE -v
 </pre>
 
-:<em>creating the plot from the xPL service remains to do</em>
-
 Showing a map is done by asking for it in a browser with an URL in the form of <code>http://</code><i><code>server_address</code></i><code>:</code><i><code>service_port</code></i><code>/</code><i><code>device_name</code></i>.
+
+== Updating the reference point ==
+
+The reference point is used to define the zero coordinate on the generated map.
+Updating the value of a resource is done with a <code>PUT</code> request.
+
+<pre>
+LOCATION_SERVER='192.168.1.121'
+LOCATION_PORT='8003'
+NEW_LATITUDE='45'
+curl --request PUT --header 'Content-Type: application/json' -d "{\"latitude\": \"$NEW_LATITUDE\"}" "http://$LOCATION_SERVER:$LOCATION_PORT/reference"
+</pre>
