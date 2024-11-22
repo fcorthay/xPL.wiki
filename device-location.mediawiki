@@ -148,6 +148,18 @@ $XPL_BASE_DIR/utilities/locations/buildMap.py -x $LONGITUDE -y $LATITUDE -z $ALT
 
 Showing a map is done by asking for it in a browser with an URL in the form of <code>http://</code><i><code>server_address</code></i><code>:</code><i><code>service_port</code></i><code>/</code><i><code>device_name</code></i>.
 
+== Clearing a recording ==
+
+Clearing a recording can be done before starting a trip.
+
+Clearing a recording is done with a <code>DELETE</code> request:
+<pre>
+LOCATION_SERVER='192.168.1.121'
+LOCATION_PORT='8003'
+DEVICE='FP3'
+curl --request DELETE "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE"
+</pre>
+
 == Updating the reference point ==
 
 The reference point is used to define the zero coordinate on the generated map.
