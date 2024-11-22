@@ -130,7 +130,7 @@ locationData="latitude=$LATITUDE&longitude=$LONGITUDE&altitude=$ALTITUDE&time=$T
 curl --request POST "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE/$LOCATOR_APP?$locationData"
 </pre>
 
-== Drawing a map ==
+== Displaying a map ==
 
 The plotting of a map is done by projecting the spherical coordinates onto a plane tangent to the earth at a specified reference point.
 Requesting for a map is done via a <code>GET</code> request.
@@ -144,3 +144,7 @@ ALTITUDE='500'
 LOG_FILE="$XPL_BASE_DIR/utilities/locations/test.log"
 $XPL_BASE_DIR/utilities/locations/buildMap.py -x $LONGITUDE -y $LATITUDE -z $ALTITUDE -f $LOG_FILE -v
 </pre>
+
+:<em>creating the plot from the xPL service remains to do</em>
+
+Showing a map is done by asking for it in a browser with an URL in the form of <code>http://</code><i><code>server_address</code></i><code>:</code><i><code>service_port</code></i><code>/</code><i><code>device_name</code></i>.
