@@ -123,9 +123,9 @@ for index in $(seq 1 4) ; do
   curl --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/btn$index/$press" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/$press$index"
 done
 
-curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/actions" && echo
-curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/btn1" && echo
-curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/btn1/single" && echo
+curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/actions" | jq
+curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/btn1" | jq
+curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/btn1/single" | jq
 </pre>
 
 With this the button :
