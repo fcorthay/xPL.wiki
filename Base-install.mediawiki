@@ -89,7 +89,7 @@ sudo usermod -a -G users,dialout,audio control
 
 Check the groups containing the user <code>control</code>:
 <pre>
-cat /etc/group | grep control
+cat /etc/group | grep control | sort
 </pre>
 
 Install the scripts:
