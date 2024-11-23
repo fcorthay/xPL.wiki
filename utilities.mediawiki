@@ -139,7 +139,16 @@ This could be used to automatically open a garage door, for example.
 = Launch the services at startup =
 
 Launching these utilitiy services at startup us done similarly to the [[XPL-hub#user-content-Launch_the_hub_at_startup|xPL hub]].
-For the audio alert on Debian, edit <code>/lib/systemd/system/xpl-alert.service</code> :
+For the audio alert copy the reference service description, <code>xpl-alert.service</code>, to your system:
+<pre>
+XPL_BASE_DIR=/home/control/Controls/xPL
+SERVICE='xpl-alert'
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+</pre>
+
+Edit it to your personal usage.
+
+Here what it looks like:
 <pre>
 [Unit]
 Description=xPL audio alert
