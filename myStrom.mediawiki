@@ -89,24 +89,43 @@ ping -c 4 $BUTTON_IP_ADDRESS
 arp -n | grep $BUTTON_IP_ADDRESS
 curl -X GET http://$BUTTON_IP_ADDRESS/api/v1/info && echo
 curl -X GET http://$BUTTON_IP_ADDRESS/api/v1/device && echo
+curl -X GET http://$BUTTON_IP_ADDRESS/api/v1/actions && echo
 </pre>
 
 Setup button actions:
 <pre>
 SERVER_IP=192.168.1.5
 SERVER_PORT=8002
+
+ping -c 4 $BUTTON_IP_ADDRESS
+BUTTON_MAC_ADDRESS=`arp -n | grep $BUTTON_IP_ADDRESS | sed -e 's/\s\+/ /g' | cut -d ' ' -f 3`
 BUTTON_ID=`echo $BUTTON_MAC_ADDRESS | tr -d ':' | tr '[:lower:]' '[:upper:]' | cut -c 7-`
-curl --location --request POST "http://$BUTTON_IP/api/v1/action/single" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/single"
-curl --location --request POST "http://$BUTTON_IP/api/v1/action/double" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/double"
-curl --location --request POST "http://$BUTTON_IP/api/v1/action/long" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/long"
-curl --location --request POST "http://$BUTTON_IP/api/v1/action/touch" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/touch"
+echo "Button id of \"$BUTTON_MAC_ADDRESS\" is \"$BUTTON_ID\""
+
+curl --location --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/single" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/single"
+curl --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/double" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/double"
+curl --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/long" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/long"
+curl --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/touch" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/touch"
 </pre>
 
 Check button actions:
 <pre>
-curl --location --request GET "http://$BUTTON_IP/api/v1/action/single" && echo
-curl --location --request GET "http://$BUTTON_IP/api/v1/action/double" && echo
-curl --location --request GET "http://$BUTTON_IP/api/v1/action/long" && echo
+curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/actions" && echo
+curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/single" && echo
+curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/double" && echo
+curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/long" && echo
+</pre>
+
+For a button+ (with 4 switches):
+<pre>
+press='generic'
+for index in $(seq 1 4) ; do
+  curl --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/btn$index/$press" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/$press$index"
+done
+
+curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/actions" && echo
+curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/btn1" && echo
+curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/btn1/single" && echo
 </pre>
 
 With this the button :
