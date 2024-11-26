@@ -141,7 +141,7 @@ it is found as <code>central/xpl-rest.py</code>.
 If the service is not already running, start it with :
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
-$XPL_BASE_DIR/lights-blinds/xpl-rest.py
+$XPL_BASE_DIR/central/xpl-rest.py
 </pre>
 
 It can be tested in a web browser with the URL (adapt server and port) :
