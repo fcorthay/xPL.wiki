@@ -1,0 +1,25 @@
+<em>Under test</em>
+
+[https://signal.org/ Signal Signal] allows to exchange messages between devices, be they smartphones or computers.
+
+= Install =
+
+Check if you have a [https://www.java.com/ Java] Runtime Engine (JRE):
+<pre>
+java --version
+</pre>
+
+If it isn't the case, install one:
+<pre>
+sudo apt install -y default-jre
+java --version
+</pre>
+
+Check for the [https://github.com/AsamK/signal-cli/releases latest release].
+Install (adapt the version id):
+<pre>
+VERSION='0.13.9'
+wget -P ~/Downloads https://github.com/AsamK/signal-cli/releases/download/v"${VERSION}"/signal-cli-"${VERSION}".tar.gz
+sudo tar -xf ~/Downloads/signal-cli-"${VERSION}".tar.gz -C /opt
+sudo ln -sf /opt/signal-cli-"${VERSION}"/bin/signal-cli /usr/local/bin/
+</pre>
