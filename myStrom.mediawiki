@@ -102,7 +102,7 @@ BUTTON_MAC_ADDRESS=`arp -n | grep $BUTTON_IP_ADDRESS | sed -e 's/\s\+/ /g' | cut
 BUTTON_ID=`echo $BUTTON_MAC_ADDRESS | tr -d ':' | tr '[:lower:]' '[:upper:]' | cut -c 7-`
 echo "Button id of \"$BUTTON_MAC_ADDRESS\" is \"$BUTTON_ID\""
 
-curl --location --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/single" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/single"
+curl --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/single" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/single"
 curl --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/double" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/double"
 curl --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/long" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/long"
 curl --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/touch" --data-raw "post://$SERVER_IP:$SERVER_PORT/myStrom/button/$BUTTON_ID/touch"
@@ -110,7 +110,7 @@ curl --request POST "http://$BUTTON_IP_ADDRESS/api/v1/action/touch" --data-raw "
 
 Check button actions:
 <pre>
-curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/actions" && echo
+curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action" && echo
 curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/single" && echo
 curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/double" && echo
 curl --request GET "http://$BUTTON_IP_ADDRESS/api/v1/action/long" && echo
