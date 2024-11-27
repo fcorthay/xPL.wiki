@@ -77,6 +77,9 @@ $XPL_BASE_DIR/xPL-base/xpl-send.py -v -c notify.basic message='Hi'
 A typical usage would be to have [[central#Central_control|xpl-central]] to send notifications on the reception of specific xPL messages
 such as a press on the doorbell button.
 
+<em>Note</em>: The RPi itself can also [https://docs.ntfy.sh/subscribe/cli/ subscribe] to a topic and even [https://docs.ntfy.sh/subscribe/cli/#run-command-for-every-message run commands] on message reception.
+The commands can be specified in a [https://docs.ntfy.sh/subscribe/cli/#subscribe-to-multiple-topics configuration file].
+
 = Launch commands =
 
 Test the service:
