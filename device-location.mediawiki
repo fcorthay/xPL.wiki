@@ -68,8 +68,8 @@ Setup :
 ** <code>Log GPS/GNSS locations</code> : on
 ** <code>Logging interval</code> : 60 seconds
 ** <code>Accuracy filter</code> : 100 m
-** <code>Duration to match accuracy</code> : 60 seconds
-** <code>Absolute time to GPS fix accuracy</code> : 120 seconds
+** <code>Duration to match accuracy</code> : 10 seconds
+** <code>Absolute time to GPS fix accuracy</code> : 15 seconds
 * <code>Simple View</code> tab
 ** <code>START LOGGING</code> button tap
 
@@ -104,7 +104,7 @@ The service shows the reception of the messages.
 
 Simulate a Sensor Logger location message (adapt):
 <pre>
-LOCATION_SERVER='192.168.1.121'
+LOCATION_SERVER='192.168.1.5'
 LOCATION_PORT='8003'
 DEVICE='FP3'
 LOCATOR_APP='sensorLogger'
@@ -119,7 +119,7 @@ curl --request POST -H 'Content-Type: application/json' -d $locationData "http:/
 
 Simulate a GPSLogger location message (adapt):
 <pre>
-LOCATION_SERVER='192.168.1.121'
+LOCATION_SERVER='192.168.1.5'
 LOCATION_PORT='8003'
 DEVICE='FP3'
 LOCATOR_APP='gpsLogger'
@@ -136,7 +136,8 @@ curl --request POST "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE/$LOCATOR_APP
 The plotting of a map is done by projecting the spherical coordinates onto a plane tangent to the earth at a specified reference point.
 Requesting for a map is done via a <code>GET</code> request.
 
-The script <code>locations/buildMap.py</code> creates a map out of the coordinates provided in a log file:
+The script <code>locations/buildMap.py</code> creates a map out of the coordinates provided in a log file.
+It is possible to run it manually:
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
 LONGITUDE='7.3606'
@@ -146,14 +147,29 @@ LOG_FILE="$XPL_BASE_DIR/utilities/locations/test.log"
 $XPL_BASE_DIR/utilities/locations/buildMap.py -x $LONGITUDE -y $LATITUDE -z $ALTITUDE -f $LOG_FILE -v
 </pre>
 
-Showing a map is done by asking for it in a browser with an URL in the form of <code>http://</code><i><code>server_address</code></i><code>:</code><i><code>service_port</code></i><code>/</code><i><code>device_name</code></i>.
+Yet, showing a map is best done by asking for it in a browser with an URL in the form of <code>http://</code><i><code>server_address</code></i><code>:</code><i><code>service_port</code></i><code>/</code><i><code>device_name</code></i>.
+
+== xPL triggers ==
+
+The <code>xpl-location</code> script receives the argument <code>distances</code>.
+They are given in meters and separated by commas.
+The first and last distance values of the list allow to trigger an xPL message.
+They work as a [https://en.wikipedia.org/wiki/Schmitt_trigger Schmitt trigger].
+If the distance gets greater than the last distance of the list, a message is sent.
+From that moment, if the distance gets smaller than the first distance of the list, a message is sent
+and the distance is compared anew with the last distance of the list.
+
+Used in conjunction with the [[central#Central control|central control]] service, this allows to automate tasks
+such as opening a garage door on the way home.
+
+The distances are also shown as circles on the generated map.
 
 == Clearing a recording ==
 
 Clearing a recording can be done before starting a trip.
 Clearing a recording is done with a <code>DELETE</code> request:
 <pre>
-LOCATION_SERVER='192.168.1.121'
+LOCATION_SERVER='192.168.1.5'
 LOCATION_PORT='8003'
 DEVICE='FP3'
 curl --request DELETE "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE"
@@ -164,7 +180,7 @@ curl --request DELETE "http://$LOCATION_SERVER:$LOCATION_PORT/$DEVICE"
 The reference point is used to define the zero coordinate on the generated map.
 Updating the value of a resource is done with a <code>PUT</code> request.
 <pre>
-LOCATION_SERVER='192.168.1.121'
+LOCATION_SERVER='192.168.1.5'
 LOCATION_PORT='8003'
 NEW_LATITUDE='45'
 curl --request PUT --header 'Content-Type: application/json' -d "{\"latitude\": \"$NEW_LATITUDE\"}" "http://$LOCATION_SERVER:$LOCATION_PORT/reference"
