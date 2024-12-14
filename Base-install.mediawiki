@@ -20,7 +20,7 @@ LANG=C.UTF-8
 LC_ALL=C
 </pre>
 
-Test it:
+Test it after a reboot:
 <pre>
 perl -e exit
 </pre>
@@ -53,6 +53,12 @@ sudo apt install -y libxml-simple-perl
 </pre>
 
 = Setup for Python =
+
+Check if pip is already installed:
+<pre>
+which pip
+pip -V
+</pre>
 
 Install <code>pip</code> (Python Installs Packages), the Python package manager:
 <pre>
@@ -103,6 +109,7 @@ cat /etc/group | grep control | sort
 Install the scripts:
 <pre>
 su control
+
 mkdir ~/Controls
 cd ~/Controls
 git clone https://github.com/fcorthay/xPL.git
