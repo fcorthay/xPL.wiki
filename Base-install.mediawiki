@@ -86,7 +86,6 @@ sudo apt install -y python3-numpy
 sudo apt install -y python3-matplotlib
 </pre>
 
-
 = Control user =
 
 The xPL scripts are meant to be run by a user other than <code>root</code>.
@@ -114,3 +113,7 @@ mkdir ~/Controls
 cd ~/Controls
 git clone https://github.com/fcorthay/xPL.git
 </pre>
+
+= Hub =
+
+Continue and install an [[XPL hub|xPL hub]].
