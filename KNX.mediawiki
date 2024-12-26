@@ -54,3 +54,23 @@ Test the reader:
 XPL_BASE_DIR=~/Controls/xPL
 knxtool groupsocketlisten ip:localhost | $XPL_BASE_DIR/lights-blinds/xpl-knxRead.pl -v
 </pre>
+
+== Launching at startup ==
+
+If required, update the paths in the provided service files
+<code>xpl-knxRead.service</code>and <code>xpl-knxWrite.service</code>.
+
+Define and start the services:
+<pre>
+SERVICE='xpl-knxRead'
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+sudo systemctl enable $SERVICE.service
+sudo service $SERVICE start
+service $SERVICE status | cat
+
+SERVICE='xpl-knxWrite'
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+sudo systemctl enable $SERVICE.service
+sudo service $SERVICE start
+service $SERVICE status | cat
+</pre>
