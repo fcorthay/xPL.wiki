@@ -40,3 +40,17 @@ Write on the KNX bus:
 knxtool groupswrite ip:localhost 1/1/1 1
 knxtool groupswrite ip:localhost 1/1/1 0
 </pre>
+
+= XPL services =
+
+For the connection to KNX, there are two xPL services:
+* <code>xpl-knxRead.pl</code> which reads the output of <code>groupsocketlisten</code> and forwards them as xPL messages
+* <code>xpl-knxWrite.pl</code>
+
+== KNX reader ==
+
+Test the reader:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+knxtool groupsocketlisten ip:localhost | $XPL_BASE_DIR/lights-blinds/xpl-knxRead.pl -v
+</pre>
