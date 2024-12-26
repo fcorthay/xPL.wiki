@@ -1,0 +1,42 @@
+[https://www.knx.org/ KNX] is a standard commercial and residential building automation.
+The physical installations can use several links:
+* twisted pair wiring
+* power-line networking
+* radio
+* Ethernet
+
+= KNX service =
+
+Install [https://github.com/knxd/knxd/wiki knxd]:
+<pre>
+sudo apt install -y knxd knxd-tools
+</pre>
+
+Check the components:
+<pre>
+cat /lib/systemd/system/knxd.socket
+cat /lib/systemd/system/knxd.service
+</pre>
+
+With an IP router, find its IP address and edit <code>/etc/knxd.conf</code> (adapt the address):
+<pre>
+#KNXD_OPTS="-e 0.0.1 -E 0.0.2:8 -u /tmp/eib -b ip:"
+KNXD_OPTS="-e 0.0.1 -E 0.0.2:8 -u /tmp/eib -b ipt:192.168.1.204"
+</pre>
+
+Restart the service:
+<pre>
+sudo service knxd restart
+</pre>
+
+Listen to the KNX bus:
+<pre>
+knxtool list
+knxtool groupsocketlisten ip:localhost
+</pre>
+
+Write on the KNX bus:
+<pre>
+knxtool groupswrite ip:localhost 1/1/1 1
+knxtool groupswrite ip:localhost 1/1/1 0
+</pre>
