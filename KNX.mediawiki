@@ -55,6 +55,21 @@ XPL_BASE_DIR=~/Controls/xPL
 knxtool groupsocketlisten ip:localhost | $XPL_BASE_DIR/lights-blinds/xpl-knxRead.pl -v
 </pre>
 
+== KNX writer ==
+
+Launch the writer in a first terminal:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/lights-blinds/xpl-knxWrite.pl -v
+</pre>
+
+Send commands in another terminal:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -t cmnd -c knx.basic group='1/1/1' data=0x01
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -t cmnd -c knx.basic group='1/1/1' data=0x00
+</pre>
+
 == Launching at startup ==
 
 If required, update the paths in the provided service files
@@ -62,6 +77,7 @@ If required, update the paths in the provided service files
 
 Define and start the services:
 <pre>
+XPL_BASE_DIR=~/Controls/xPL
 SERVICE='xpl-knxRead'
 sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
 sudo systemctl enable $SERVICE.service
