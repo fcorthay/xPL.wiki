@@ -7,6 +7,9 @@ One of the most widespread systems is [https://www.knx.org/ Konnex] (KNX), havin
 The most common connection system makes use of a twisted pair (TP) which carries power and signalling.
 Yet KNX signalling can also be exchanged over powerline (PL), radio frequency (RF) and Ethernet Industrial Protocol (IP).
 
+One can connect to KNX trough a serial port, with an USB dongle or via Ethernet.
+The [[KNX|xPL KNX]] service addresses these devices through the [https://github.com/knxd/knxd knxd] service.
+
 = Philips Hue =
 
 [https://www.philips-hue.com Philips Hue] mainly controls lights from buttons or a mobile application.
