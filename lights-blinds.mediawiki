@@ -33,4 +33,4 @@ The hubs allows a great number of integration schemes, out of which the [https:/
 and a controller with a  configurable display.
 Devices connect via Bluetooth, Wi-Fi, wired Ethernet and Z-Wave.
 They are controlled via an app, a web page or a [https://shelly-api-docs.shelly.cloud/ REST API].
-The xPL [[Shelly|HTTP requests]] service uses the REST API.
+The xPL [[Shelly|HTTP requests]] service allows to use the REST API.
