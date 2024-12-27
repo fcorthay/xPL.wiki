@@ -275,7 +275,7 @@ $XPL_BASE_DIR/xpl-send.pl -v -c request.basic server=$SERVER method=post path=ti
 Send commands to a [[Shelly|Shelly LED strip]] (adapt server address):
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
-SERVER='192.168.1.206'
+SERVER='192.168.1.70'
 $XPL_BASE_DIR/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=255 green=255 blue=0
 $XPL_BASE_DIR/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 turn=on
 $XPL_BASE_DIR/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=0 green=0 blue=255
