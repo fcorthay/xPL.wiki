@@ -267,20 +267,20 @@ XPL_BASE_DIR=~/Controls/xPL
 PROTOCOL='http'
 SERVER='192.168.1.122'
 PORT=80
-$XPL_BASE_DIR/xpl-send.pl -v -c request.basic protocol=$PROTOCOL server=$SERVER port=$PORT method=get path=relay state=1
-$XPL_BASE_DIR/xpl-send.pl -v -c request.basic server=$SERVER method=get path=relay state=0
-$XPL_BASE_DIR/xpl-send.pl -v -c request.basic server=$SERVER method=post path=timer mode=toggle time=5
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic protocol=$PROTOCOL server=$SERVER port=$PORT method=get path=relay state=1
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER method=get path=relay state=0
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER method=post path=timer mode=toggle time=5
 </pre>
 
 Send commands to a [[Shelly|Shelly LED strip]] (adapt server address):
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
 SERVER='192.168.1.70'
-$XPL_BASE_DIR/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=255 green=255 blue=0
-$XPL_BASE_DIR/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 turn=on
-$XPL_BASE_DIR/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=0 green=0 blue=255
-$XPL_BASE_DIR/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 turn=off
-$XPL_BASE_DIR/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=255 green=0 blue=0 turn=on
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=255 green=255 blue=0
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 turn=on
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=0 green=0 blue=255
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 turn=off
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=255 green=0 blue=0 turn=on
 </pre>
 
 = Launching the services at startup =
