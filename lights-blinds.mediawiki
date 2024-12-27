@@ -1,7 +1,9 @@
 Lights and blinds control is the heart of a home control system.
 Many different brands provide the ability to control lights, blinds and many other appliances within a home.
 
-= KNX =
+= Lights and blinds =
+
+== KNX ==
 
 One of the most widespread systems is [https://www.knx.org/ Konnex] (KNX), having evolved from the former European Installation Bus (EIB).
 The most common connection system makes use of a twisted pair (TP) which carries power and signalling.
@@ -10,27 +12,33 @@ Yet KNX signalling can also be exchanged over powerline (PL), radio frequency (R
 One can connect to KNX trough a serial port, with an USB dongle or via Ethernet.
 The [[KNX|xPL KNX]] service addresses these devices through the [https://github.com/knxd/knxd knxd] service.
 
-= Philips Hue =
+== Philips Hue ==
 
 [https://www.philips-hue.com Philips Hue] mainly controls lights from buttons or a mobile application.
 Devices connect either via a [https://en.wikipedia.org/wiki/Zigbee Zigbee] mesh to an Ethernet bridge or can be controlled via Bluetooth.
 
-= myStrom =
+== myStrom ==
 
 Additionally to allow to build an ecosystem with its buttons, sensors, switches, lights and mobile applications,
 [https://mystrom.ch/ myStrom] allows to control devices from other brands.
 Its [https://api.mystrom.ch/ REST API] allows to integrate buttons and lights over Wi-Fi with the [[myStrom|xPL REST]] service.
 
-= Flic Button =
+== Flic Button ==
 
 The [https://flic.io/ Flic Buttons] are Bluetooth devices for home automation.
 They communicate over Bluetooth to a hub which can be a phone, a tablet or a [https://flic.io/flic-hubs Flic Hub].
 The hubs allows a great number of integration schemes, out of which the [https://flic.io/applications/ HTTP Request] can be used to integrate Flic Buttons to the [[flic|xPL REST]] service.
 
-= Shelly =
+== Shelly ==
 
 [https://www.shelly.com/ Shelly] provides relay and dimmer switches (including LED strips controllers), bulbs
 and a controller with a  configurable display.
 Devices connect via Bluetooth, Wi-Fi, wired Ethernet and Z-Wave.
 They are controlled via an app, a web page or a [https://shelly-api-docs.shelly.cloud/ REST API].
 The xPL [[Shelly|HTTP requests]] service allows to use the REST API.
+
+= Specific services =
+
+Additionally to the services linked to a standard or a brand, as presented above,
+some specific scripts add their flavour to the home:
+* <code>xpl-colourClock</code> trigs on [[central#Central clock|xpl-clock]] ticks and updates the colour displayed by a Shelly LED strip
