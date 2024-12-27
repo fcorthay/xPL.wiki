@@ -20,3 +20,17 @@ IP_ADDRESS=192.168.1.70
 curl "http://$IP_ADDRESS/light/0?red=255&green=255&blue=0&white=255&turn=on" && echo
 curl http://$IP_ADDRESS/light/0?turn=off && echo
 </pre>
+
+== xPL control ==
+
+The previous <code>curl</code> commands can be sent
+by the xPL  [[central#HTTP requests|httpRequest]] service (adapt the address):
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+SERVER='192.168.1.70'
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=255 green=255 blue=0
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 turn=on
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=0 green=0 blue=255
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 turn=off
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=255 green=0 blue=0 turn=on
+</pre>
