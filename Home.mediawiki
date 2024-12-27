@@ -23,24 +23,27 @@ The xPL system requires the following:
 
 The xPL services are grouped in the following categories:
 * [[lights-blinds|lights and blinds control]]
-** [[myStrom|myStrom buttons integration]]
-** [[Flic-Button|Flic Button integration]]
+** [[KNX|KNX home automation]] integration
+** [[myStrom|myStrom buttons]] integration
+** [[Flic-Button|Flic Button]] integration
+** [[Shelly|Shelly LED strips]] control
+** specific services such as displaying time with a LED strip
 * [[audio-video|audio/video devices control]]
 ** Multiroom audio [[audio-video#Multiroom audio|snapcast controller]]
 ** [[audio-video#Sony Bravia Screen|Sony Bravia Screen]]
 ** [[audio-video#Denon AV controller|Denon AV controller]]
 * [[utilities]]
 ** [[utilities#Audio alerts|audio alerts]]
-** [[utilities#Push notifications|push notifications]] to a smartphone
+** [[utilities#Push notifications|notifications]] push to a smartphone
 ** [[utilities#Launch commands|scripts launcher]]
 ** [[utilities#Dawn and dusk|dawn and dusk]] information
 ** [[device-location|device location]]
 * [[central|central services]]
-** [[central#Central clock|central clock]] sending messages every minute
-** [[central#Central control|central control]] dispatcher
-** [[central#Home state|home state]] storage
-** [[central#REST interface|REST listener interface]]
-** [[central#HTTP requests|HTTP request sender sender]]
+** [[central#Central clock|central clock]] sending ticks every minute
+** [[central#Central control|central control]] command dispatcher
+** [[central#Home state|home state]] status storage
+** [[central#REST interface|REST]] listener interface
+** [[central#HTTP requests|HTTP request]] sender
 
 == HTTP ports ==
 
