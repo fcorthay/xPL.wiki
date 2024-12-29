@@ -82,10 +82,18 @@ Restart=always
 WantedBy=multi-user.target
 </pre>
 
+Alternatively, copy it from the repository:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+SERVICE='xpl-hub'
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+</pre>
+
 Activate the service:
 <pre>
-sudo systemctl enable xpl-hub.service
-sudo service xpl-hub start
+SERVICE='xpl-hub'
+sudo systemctl enable $SERVICE.service
+sudo service $SERVICE start
 </pre>
 
 Reboot and check:
