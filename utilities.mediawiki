@@ -21,15 +21,17 @@ Test playing a sound:
 <pre>
 # su control
 aplay -l
-SOUND_FILES_LOCATION='~/Controls/xPL/utilities/sounds'
+SOUND_FILES_LOCATION=~/Controls/xPL/utilities/sounds
 aplay $SOUND_FILES_LOCATION/ring.wav
 </pre>
 
 The command <code>aplay</code> only deals with <code>.wav</code> files.
-If one wants to work with other file formats, an option is <code>aplay</code>:
+If one wants to work with other file formats, an option is <code>ffplay</code>:
 <pre>
 sudo apt install -y ffmpeg
 ffplay -nodisp -autoexit -loglevel quiet $SOUND_FILES_LOCATION/eurovision.mp3
+
+SDL_AUDIODRIVER="alsa" AUDIODEV="dmix:Loopback,0,0" /usr/bin/ffplay -nodisp -autoexit -loglevel quiet $SOUND_FILES_LOCATION/ring.wav
 </pre>
 In that case, the configuration item <code>playCommand</code> has to be adapted.
 
