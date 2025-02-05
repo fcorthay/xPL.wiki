@@ -223,4 +223,4 @@ curl -g "http://$SWITCH_IP_ADDRESS/report" && echo
 
 == Set IP address ==
 
-One can set a fixed IP address in the web page served by the switch.
+One can set a fixed IP address or ask fro DNS in the web page served by the switch at its present IP address.
