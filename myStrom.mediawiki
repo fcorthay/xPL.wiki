@@ -179,7 +179,7 @@ Ask to add a new switch and follow the instructions.
 
 === Using a computer ===
 
-Check the [[myStrom#user-content-From_a_computer|explanation for a switch]] above.
+Check the [[myStrom#user-content-From_a_computer|explanation for a button]] above.
 
 == Test the switch ==
 
@@ -220,3 +220,7 @@ curl -g "http://$SWITCH_IP_ADDRESS/toggle" && echo
 curl -g --request POST "http://$SWITCH_IP_ADDRESS/timer?mode=toggle&time=5"
 curl -g "http://$SWITCH_IP_ADDRESS/report" && echo
 </pre>
+
+== Set IP address ==
+
+One can set a fixed IP address in the web page served by the switch.
