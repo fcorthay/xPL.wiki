@@ -29,10 +29,24 @@ curl http://$SERVER/light/0?turn=off && echo
 
 The [https://www.shelly.com/products/shelly-plus-rgbw-pm Shelly Shelly Plus RGBW PM]
 
+It is controlled via RPC (adapt the address):
+<pre>
+SERVER=192.168.1.71
+curl -w "\n" http://$SERVER/rpc/rgbw.getStatus?id=0
+curl -w "\n" "http://$SERVER/rpc/rgbw.set?id=0&on=false"
+curl -w "\n" "http://$SERVER/rpc/rgbw.set?id=0&on=true"
+curl -w "\n" "http://$SERVER/rpc/rgbw.set?id=0&rgb=\[0,0,255\]"
+curl -w "\n" "http://$SERVER/rpc/rgbw.set?id=0&on=true&rgb=\[255,0,0\]&white=0&transition_duration=0.5"
+</pre>
+
+The possible parameters to be set are documented in the [https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/RGBW/#rgbwset RGBW API].
+
 == xPL control ==
 
-The previous <code>curl</code> commands can be sent
-by the xPL  [[central#HTTP requests|httpRequest]] service (adapt the address):
+=== RGBW2 ===
+
+The previous RGBW2 <code>curl</code> commands can be sent
+by the xPL [[central#HTTP requests|httpRequest]] service (adapt the address):
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
 SERVER='192.168.1.70'
