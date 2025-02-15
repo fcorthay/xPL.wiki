@@ -69,4 +69,3 @@ $XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=rpc/r
 $XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=rpc/rgbw.set id=0 rgb=[0,0,255]
 $XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=rpc/rgbw.set id=0 on=true rgb=[255,0,0] white=0 transition_duration=0.5
 </pre>
-curl -w "\n" "http://$SERVER/rpc/rgbw.set?id=0&&rgb=\[255,0,0\]&&"
