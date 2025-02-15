@@ -45,7 +45,7 @@ The possible parameters to be set are documented in the [https://shelly-api-docs
 
 === RGBW2 ===
 
-The previous RGBW2 <code>curl</code> commands can be sent
+The RGBW2 <code>curl</code> commands can be sent
 by the xPL [[central#HTTP requests|httpRequest]] service (adapt the address):
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
@@ -56,3 +56,17 @@ $XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light
 $XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 turn=off
 $XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=light/0 red=255 green=0 blue=0 turn=on
 </pre>
+
+=== RGBW Plus PM ===
+
+The previous RGBW Plus PM <code>curl</code> commands can be sent
+by the xPL [[central#HTTP requests|httpRequest]] service (adapt the address):
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+SERVER='192.168.1.71'
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=rpc/rgbw.set id=0 on=false
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=rpc/rgbw.set id=0 on=true
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=rpc/rgbw.set id=0 rgb=[0,0,255]
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -c request.basic server=$SERVER path=rpc/rgbw.set id=0 on=true rgb=[255,0,0] white=0 transition_duration=0.5
+</pre>
+curl -w "\n" "http://$SERVER/rpc/rgbw.set?id=0&&rgb=\[255,0,0\]&&"
