@@ -101,7 +101,7 @@ Reboot and check:
 ps ax | grep -v grep | grep -i xpl
 ps aux | grep -i xpl | grep -v grep | sed 's/.*\/Controls\///'
 systemctl list-units --type=service --state=running | grep xpl
-service xpl-hub status
+sudo service xpl-hub status | cat
 </pre>
 
 == Ubuntu with upstart ==
