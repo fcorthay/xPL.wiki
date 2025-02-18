@@ -10,7 +10,9 @@ The REST API can be used either in a browser or a terminal.
 
 === RGBW2 ===
 
-The [https://www.shelly.com/products/shelly-rgbw2 Shelly RGBW2] has an [https://shelly-api-docs.shelly.cloud/gen1/#shelly-rgbw2-color API] which allows to control it over Ethernet using different protocols.
+The [https://www.shelly.com/products/shelly-rgbw2 Shelly RGBW2]
+has an [https://shelly-api-docs.shelly.cloud/gen1/#shelly-rgbw2-color API]
+which allows to control it over Ethernet using different protocols.
 
 Using a browser, the URL <code>http://[ipAddress]/light/0</code> shows the status of the light.
 The URL <code>http://[ipAddress]/light/0?turn=on</code> turns the light on.
@@ -28,6 +30,7 @@ curl http://$SERVER/light/0?turn=off && echo
 === RGBW Plus PM ===
 
 The [https://www.shelly.com/products/shelly-plus-rgbw-pm Shelly Shelly Plus RGBW PM]
+uses the [https://shelly-api-docs.shelly.cloud/gen2/ Gen 2+ API].
 
 It is controlled via RPC (adapt the address):
 <pre>
