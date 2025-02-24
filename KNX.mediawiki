@@ -44,7 +44,20 @@ knxtool groupswrite ip:localhost 1/1/1 0
 = Python library =
 
 The [https://github.com/mfussenegger/knx knx] python library allows to send and to listen to telegrams
-with the help of the [[KNX/_edit#user-content-KNX_service|KNX_service]].
+with the help of the [[KNX#KNX service|KNX service]].
+
+Install the library:
+<pre>
+sudo pip install knx --break-system-packages
+</pre>
+
+In order to test it, write the following script and run it:
+<pre>
+#!/usr/bin/python3
+from knx import connect
+with connect() as c:
+    c.write('1/1/1', 1)
+</pre>
 
 = XPL services =
 
