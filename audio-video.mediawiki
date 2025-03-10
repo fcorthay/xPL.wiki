@@ -79,7 +79,7 @@ For the [https://en.wikipedia.org/wiki/Telnet Telnet] connection, the [https://w
 requires the library [http://search.cpan.org/~jrogers/Net-Telnet-3.04/lib/Net/Telnet.pm Net::Telnet] :
 <pre>
 perl -MFile::Find=find -MFile::Spec::Functions -Tlw -e 'find { wanted => sub { print canonpath $_ if /\.pm\z/ }, no_chdir => 1 }, @INC' 2> /dev/null | grep -i telnet
-apt install libnet-telnet-perl
+sudo apt install libnet-telnet-perl
 </pre>
 
 The Telnet control requires the amplifier's IP address.
