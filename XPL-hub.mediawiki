@@ -13,6 +13,7 @@ The <code>xPL-base</code> directory contains:
 Launch the hub:
 <pre>
 su control
+
 XPL_BASE_DIR=~/Controls/xPL
 $XPL_BASE_DIR/xPL-base/xpl-hub.pl -h
 $XPL_BASE_DIR/xPL-base/xpl-hub.pl -vl /tmp/xpl-hub.log
@@ -21,6 +22,7 @@ $XPL_BASE_DIR/xPL-base/xpl-hub.pl -vl /tmp/xpl-hub.log
 Monitor xPL messages: open a second terminal window and:
 <pre>
 su control
+
 XPL_BASE_DIR=~/Controls/xPL
 $XPL_BASE_DIR/xPL-base/xpl-monitor.pl -h
 $XPL_BASE_DIR/xPL-base/xpl-monitor.pl -vf
