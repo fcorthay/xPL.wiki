@@ -91,7 +91,7 @@ Adapt the address in the script.
 Test the control:
 <pre>
 XPL_BASE_DIR=/home/control/Controls/xPL
-$XPL_BASE_DIR/audio-video/xpl-avController-Denon.pl -h
+$XPL_BASE_DIR/audio-video/xpl-avController-denon.pl -h
 $XPL_BASE_DIR/audio-video/xpl-avController-denon.pl -n loungeAmp -v
 </pre>
 
