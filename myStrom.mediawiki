@@ -73,20 +73,18 @@ sudo ifconfig
 WIFI_INTERFACE='wlo1'
 </pre>
 
-Find the button:
+Find the button (you might have to repeat some of the commands several times):
 <pre>
 BUTTON_OUI='5c:cf:7f'
 BUTTON_OUI='bc:ff:4d'
-sudo arp-scan -l | grep $BUTTON_OUI
+sudo arp-scan -l  2>/dev/null | grep $BUTTON_OUI
 
-BUTTON_MAC_ADDRESS=`sudo arp-scan -lI $WIFI_INTERFACE 2>/dev/null | grep $BUTTON_OUI | sed -e 's/\t/ /g' | cut -d ' ' -f 2`
-echo "Button MAC address is $BUTTON_MAC_ADDRESS"
+BUTTON_MAC_ADDRESS=`sudo arp-scan -lI $WIFI_INTERFACE 2>/dev/null | grep $BUTTON_OUI | sed -e 's/\t/ /g' | cut -d ' ' -f 2` ; echo "Button MAC address is $BUTTON_MAC_ADDRESS"
 
-BUTTON_IP_ADDRESS=`sudo arp-scan -lI $WIFI_INTERFACE 2>/dev/null | grep $BUTTON_MAC_ADDRESS | sed -e 's/\t/ /g' | cut -d ' ' -f 1`
-echo "Button IP address is $BUTTON_IP_ADDRESS"
+BUTTON_IP_ADDRESS=`sudo arp-scan -lI $WIFI_INTERFACE 2>/dev/null | grep $BUTTON_MAC_ADDRESS | sed -e 's/\t/ /g' | cut -d ' ' -f 1` ; echo "Button IP address is $BUTTON_IP_ADDRESS"
 
 ping -c 4 $BUTTON_IP_ADDRESS
-arp -n | grep $BUTTON_IP_ADDRESS
+sudo arp -n | grep $BUTTON_IP_ADDRESS
 curl -X GET http://$BUTTON_IP_ADDRESS/api/v1/info && echo
 curl -X GET http://$BUTTON_IP_ADDRESS/api/v1/device && echo
 curl -X GET http://$BUTTON_IP_ADDRESS/api/v1/actions && echo
@@ -98,7 +96,7 @@ SERVER_IP=192.168.1.5
 SERVER_PORT=8002
 
 ping -c 4 $BUTTON_IP_ADDRESS
-BUTTON_MAC_ADDRESS=`arp -n | grep $BUTTON_IP_ADDRESS | sed -e 's/\s\+/ /g' | cut -d ' ' -f 3`
+BUTTON_MAC_ADDRESS=`sudo arp -n | grep "$BUTTON_IP_ADDRESS" | head -n 1 | sed -e 's/\s\+/ /g' | cut -d ' ' -f 3`
 BUTTON_ID=`echo $BUTTON_MAC_ADDRESS | tr -d ':' | tr '[:lower:]' '[:upper:]' | cut -c 7-`
 echo "Button id of \"$BUTTON_MAC_ADDRESS\" is \"$BUTTON_ID\""
 
