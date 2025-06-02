@@ -147,6 +147,13 @@ Further developments should present the locations as an HTML page and keep alive
 to alert when a device reaches a given distance from a reference point.
 This could be used to automatically open a garage door, for example.
 
+= GPIO control =
+
+The RPi has a 40-pin General Purpose Input/Ouput (GPIO) connector whose pins can be individually [[GPIO control|watched or controlled]].
+They are defined either as <code>buttons</code> or <code>LEDs</code>.
+Yet the buttons don't necessarily have to be physical buttons: the corresponding pins can be driven by any binary input.
+Similarly, thze LEDs correspond to any kind of binary output.
+
 = Launch the services at startup =
 
 Launching these utilitiy services at startup us done similarly to the [[XPL-hub#user-content-Launch_the_hub_at_startup|xPL hub]].
