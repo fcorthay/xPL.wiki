@@ -38,6 +38,7 @@ The xPL services are grouped in the following categories:
 ** [[utilities#Launch commands|scripts launcher]]
 ** [[utilities#Dawn and dusk|dawn and dusk]] information
 ** [[device-location|device location]]
+** [[GPIO control|RPi GPIO control]]
 * [[central|central services]]
 ** [[central#Central clock|central clock]] sending ticks every minute
 ** [[central#Central control|central control]] command dispatcher
