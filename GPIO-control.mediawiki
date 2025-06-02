@@ -1,0 +1,17 @@
+= GPIO control =
+
+The RPi has a 40-pin General Purpose Input/Ouput (GPIO) connector whose pins can be individually [[GPIO control|watched or controlled]].
+Some are specified to be binary outputs and all others are considered as binary inputs.
+
+= Installation =
+
+The GPIOs are controlled via the [https://gpiozero.readthedocs.io/en/latest/ GPIO Zero] Python interface.
+
+The service allows even non-sudoer users to control the pins through the [https://github.com/joan2937/pigpio pigpio service].
+Activate it:
+<pre>
+sudo systemctl enable pigpiod
+sudo systemctl start pigpiod
+</pre>
+
+= Test =
