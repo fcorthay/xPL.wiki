@@ -15,3 +15,58 @@ sudo systemctl start pigpiod
 </pre>
 
 = Test =
+
+Start the script in a terminal:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+GPIOZERO_PIN_FACTORY=pigpio $XPL_BASE_DIR/utilities/xpl-RPi_GPIO.py -o 20,21,23,24,25,26 -v
+</pre>
+
+The <code>-o</code> parameters specifies which are the output pins.
+
+In a second terminal, start an xPL monitor:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-monitor.pl -vf
+</pre>
+
+In a third terminal, send commands:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+GPIO_SERVER='dspc-gpio.lachesis'
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -d $GPIO_SERVER -c gpio.basic led=23 set=on
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -d $GPIO_SERVER -c gpio.basic led=23
+</pre>
+
+The LED attached to GPIO pin 23 should reflect the command.
+The monitor shows what happens.
+
+= Service =
+
+Edit the service specification file:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+SERVICE='xpl-RPi_GPIO'
+nano $XPL_BASE_DIR/services/$SERVICE.service
+</pre>
+
+Update the output pins list specified by the <code>-o</code> parameter.
+
+Copy the file to the system directory:
+<pre>
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+</pre>
+
+Start the service:
+<pre>
+sudo systemctl enable $SERVICE.service
+sudo service $SERVICE start
+sudo service $SERVICE status | cat
+</pre>
+
+= Integration =
+
+The [[central#central-control|central control]] service and its configuration file allow to pipe the press of a button to an actuation.
+
+Pressing and releasing a button will trigger 2&nbsp;xPL messages.
+If one wants to emulate an on-off switch button, the trigger messages also provide a toggle value which changes at each button press.
