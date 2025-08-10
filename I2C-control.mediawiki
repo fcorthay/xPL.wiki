@@ -1,0 +1,27 @@
+= I2C control =
+
+Enable I2C:
+ sudo raspi-config
+
+Change:
+* 3 Interface Options
+** I5 I2C
+*** Yes
+
+Install I2C tools:
+ sudo apt install i2c-tools
+
+The RPi GPIO connector has 2 I2C busses
+* bus 1: SCl pin 5 and SDa pin 3
+* bus 2: SCl pin 28 and SDa pin 27
+
+Bus 2 is used for reading the hat identifier EEPROM
+
+Scan bus 1 for devices:
+ i2cdetect -y 1
+
+Read byte from chip on bus 1 with address 20<sub>h</sub> at its register address 06<sub>h</sub>:
+ i2cget -y 1 0x20 0x06
+
+Write value FF<sub>h</sub> to chip on bus 1 with address 20<sub>h</sub> at its register address 06<sub>h</sub>:
+ i2cset -y 1 0x20 0x06 0xFF
