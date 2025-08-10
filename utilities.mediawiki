@@ -152,7 +152,12 @@ This could be used to automatically open a garage door, for example.
 The RPi has a 40-pin General Purpose Input/Ouput (GPIO) connector whose pins can be individually [[GPIO control|watched or controlled]].
 They are defined either as <code>buttons</code> or <code>LEDs</code>.
 Yet the buttons don't necessarily have to be physical buttons: the corresponding pins can be driven by any binary input.
-Similarly, thze LEDs correspond to any kind of binary output.
+Similarly, the LEDs correspond to any kind of binary output.
+
+= I2C control =
+
+Many RPi peripherals are [[I2C control|controlled over I2C]] (Inter-Integrated Circuit serial bus)
+whose pins are part of the 40-pin General Purpose Input/Ouput (GPIO) connector.
 
 = Launch the services at startup =
 
