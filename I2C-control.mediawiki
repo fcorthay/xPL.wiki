@@ -16,7 +16,7 @@ Add user to <code>i2c</code> group adapt user name:
 == Command line ==
 
 Install I2C tools:
- sudo apt install i2c-tools
+ sudo apt install -y i2c-tools
 
 The RPi GPIO connector has 2 I2C busses
 * bus 1: SCl pin 5 and SDa pin 3
