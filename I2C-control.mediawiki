@@ -10,6 +10,9 @@ Change:
 ** I5 I2C
 *** Yes
 
+Add user to <code>i2c</code> group adapt user name:
+ sudo usermod -a -G i2c control
+
 == Command line ==
 
 Install I2C tools:
