@@ -1,5 +1,7 @@
 = I2C control =
 
+== OS ==
+
 Enable I2C:
  sudo raspi-config
 
@@ -7,6 +9,8 @@ Change:
 * 3 Interface Options
 ** I5 I2C
 *** Yes
+
+== Command line ==
 
 Install I2C tools:
  sudo apt install i2c-tools
@@ -25,3 +29,8 @@ Read byte from chip on bus 1 with address 20<sub>h</sub> at its register address
 
 Write value FF<sub>h</sub> to chip on bus 1 with address 20<sub>h</sub> at its register address 06<sub>h</sub>:
  i2cset -y 1 0x20 0x06 0xFF
+
+== Python ==
+
+Install python library:
+ sudo apt install python3-smbus
