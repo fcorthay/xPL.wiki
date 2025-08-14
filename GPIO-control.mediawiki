@@ -3,9 +3,21 @@
 The RPi has a 40-pin General Purpose Input/Ouput (GPIO) connector whose pins can be individually [[GPIO control|watched or controlled]].
 Some are specified to be binary outputs and all others are considered as binary inputs.
 
-= Installation =
+= Command line =
 
-The GPIOs are controlled via the [https://gpiozero.readthedocs.io/en/latest/ GPIO Zero] Python interface.
+[https://www.raspberrypi.com/software/ Raspberry Pi OS] comes with GPIO control command-line controllers:
+<pre>
+raspi-gpio help
+pinctrl -h
+</pre>
+
+= GPIO Zero =
+
+The GPIOs can controlled via the [https://gpiozero.readthedocs.io/ GPIO Zero] Python interface.
+
+I had problems using I2C control together or within GPIO Zero.
+
+== Installation ==
 
 The service allows even non-sudoer users to control the pins through the [https://github.com/joan2937/pigpio pigpio service].
 Activate it:
@@ -14,7 +26,7 @@ sudo systemctl enable pigpiod
 sudo systemctl start pigpiod
 </pre>
 
-= Test =
+== Test ==
 
 Start the script in a terminal:
 <pre>
@@ -41,7 +53,7 @@ $XPL_BASE_DIR/xPL-base/xpl-send.pl -d $GPIO_SERVER -c gpio.basic led=23
 The LED attached to GPIO pin 23 should reflect the command.
 The monitor shows what happens.
 
-= Service =
+== Service ==
 
 Edit the service specification file:
 <pre>
