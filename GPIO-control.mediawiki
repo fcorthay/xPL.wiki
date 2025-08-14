@@ -11,6 +11,33 @@ raspi-gpio help
 pinctrl -h
 </pre>
 
+View pin numbers and associated GPIO:
+<pre>
+pinctrl -p
+</pre>
+
+== GPIO input ==
+
+Connect a switch between pin&nbsp;13 and the ground. Test it:
+<pre>
+pinctrl -p 13
+
+GPIO=27
+pinctrl set $GPIO ip pu
+pinctrl get $GPIO ; sleep 1 ; pinctrl get $GPIO
+</pre>
+
+== GPIO output ==
+
+Connect a resistor and a LED between pin&nbsp;15 and the ground. Test it:
+<pre>
+pinctrl -p 15
+
+GPIO=22
+pinctrl set $GPIO op pn
+pinctrl set $GPIO dh ; sleep 1 ; pinctrl set $GPIO dl
+</pre>
+
 = GPIO Zero =
 
 The GPIOs can controlled via the [https://gpiozero.readthedocs.io/ GPIO Zero] Python interface.
@@ -31,7 +58,7 @@ sudo systemctl start pigpiod
 Start the script in a terminal:
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
-GPIOZERO_PIN_FACTORY=pigpio $XPL_BASE_DIR/utilities/xpl-RPi_GPIO.py -o 20,21,23,24,25,26 -v
+GPIOZERO_PIN_FACTORY=pigpio $XPL_BASE_DIR/utilities/xpl-RPi_GPIO_zero.py -o 20,21,23,24,25,26 -v
 </pre>
 
 The <code>-o</code> parameters specifies which are the output pins.
@@ -53,7 +80,7 @@ $XPL_BASE_DIR/xPL-base/xpl-send.pl -d $GPIO_SERVER -c gpio.basic led=23
 The LED attached to GPIO pin 23 should reflect the command.
 The monitor shows what happens.
 
-== Service ==
+= Service =
 
 Edit the service specification file:
 <pre>
