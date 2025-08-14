@@ -3,7 +3,9 @@
 == OS ==
 
 Enable I2C:
- sudo raspi-config
+<pre>
+sudo raspi-config
+</pre>
 
 Change:
 * 3 Interface Options
@@ -11,12 +13,16 @@ Change:
 *** Yes
 
 Add user to <code>i2c</code> group adapt user name:
- sudo usermod -a -G i2c control
+<pre>
+sudo usermod -a -G i2c control
+</pre>
 
 == Command line ==
 
 Install I2C tools:
- sudo apt install -y i2c-tools
+<pre>
+sudo apt install -y i2c-tools
+</pre>
 
 The RPi GPIO connector has 2 I2C busses
 * bus 1: SCl pin 5 and SDa pin 3
@@ -25,18 +31,26 @@ The RPi GPIO connector has 2 I2C busses
 Bus 2 is used for reading the hat identifier EEPROM
 
 Scan bus 1 for devices:
- i2cdetect -y 1
+<pre>
+i2cdetect -y 1
+</pre>
 
 Read byte from chip on bus 1 with address 20<sub>h</sub> at its register address 06<sub>h</sub>:
- i2cget -y 1 0x20 0x06
+<pre>
+i2cget -y 1 0x20 0x06
+</pre>
 
 Write value FF<sub>h</sub> to chip on bus 1 with address 20<sub>h</sub> at its register address 06<sub>h</sub>:
- i2cset -y 1 0x20 0x06 0xFF
+<pre>
+i2cset -y 1 0x20 0x06 0xFF
+</pre>
 
 == Python ==
 
 Install python library:
- sudo apt install python3-smbus
+<pre>
+sudo apt install python3-smbus
+</pre>
 
 = Test =
 
