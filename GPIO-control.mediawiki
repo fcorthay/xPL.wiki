@@ -38,11 +38,54 @@ pinctrl set $GPIO op pn
 pinctrl set $GPIO dh ; sleep 1 ; pinctrl set $GPIO dl
 </pre>
 
-= GPIO Zero =
+= Python RPi.GPIO =
 
-The GPIOs can controlled via the [https://gpiozero.readthedocs.io/ GPIO Zero] Python interface.
+The GPIOs can be controlled via the [https://sourceforge.net/p/raspberry-gpio-python/wiki/ RPi.GPIO] Python interface.
+This is implemented in the <code>xpl-RPi_GPIO.py</code> script.
 
-I had problems using I2C control together or within GPIO Zero.
+The script maintains a list of the input and output GPIOs.
+It sets all GPIOs to inputs with a pull-up resistor, except for the ones declared in the <code>reserved_pins</code> array.
+If one wants to use the [[I2C control|I2C bus]], GPIOs&nbsp;2 and&nbsp;3 should be part of the array.
+GPIO&nbsp;7 are [https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#Raspberry%20Pi%20hardware set to outputs]
+by the system and used at boot for different configurations.
+Once a GPIO has been set to any level by an xPL command, it is moved to the list of the output GPIOs.
+It is no more pulled up and driven as an output pin.
+It can nevertheless further be read for its logic level.
+
+== Test ==
+
+Start the script in a terminal:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+GPIO_SERVER='dspc-gpio.audioSwitch'
+$XPL_BASE_DIR/utilities/xpl-RPi_GPIO.py -n $GPIO_SERVER -v
+</pre>
+
+In a second terminal, start an xPL monitor:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-monitor.pl -vf
+</pre>
+
+In a third terminal, send commands:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+GPIO_SERVER='dspc-gpio.audioSwitch'
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -d $GPIO_SERVER -c gpio.basic led=22 set=on
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -d $GPIO_SERVER -c gpio.basic led=22
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -d $GPIO_SERVER -c gpio.basic led=22 set=off
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -d $GPIO_SERVER -c gpio.basic led=22
+</pre>
+
+The LED attached to GPIO 22 (header pin 15) should reflect the command.
+The monitor shows what happens.
+
+= Python GPIO Zero =
+
+The GPIOs can be controlled via the [https://gpiozero.readthedocs.io/ GPIO Zero] Python interface.
+This is implemented in the <code>xpl-RPi_GPIO_zero.py</code> script.
+
+I had problems using I2C control together with or within GPIO Zero.
 
 == Installation ==
 
@@ -77,7 +120,7 @@ $XPL_BASE_DIR/xPL-base/xpl-send.pl -d $GPIO_SERVER -c gpio.basic led=23 set=on
 $XPL_BASE_DIR/xPL-base/xpl-send.pl -d $GPIO_SERVER -c gpio.basic led=23
 </pre>
 
-The LED attached to GPIO pin 23 should reflect the command.
+The LED attached to GPIO 23 (header pin 16) should reflect the command.
 The monitor shows what happens.
 
 = Service =
@@ -89,7 +132,10 @@ SERVICE='xpl-RPi_GPIO'
 nano $XPL_BASE_DIR/services/$SERVICE.service
 </pre>
 
-Update the output pins list specified by the <code>-o</code> parameter.
+If using <code>xpl-RPi_GPIO.py</code>, be sure to have the <code>WorkingDirectory</code> declaration
+pointing to a directory writable by the user <code>control</code>.
+If using <code>xpl-RPi_GPIO_zero.py</code>, be sure to have <code>Environment="GPIOZERO_PIN_FACTORY=pigpio"</code> set
+and specify the output pins list with the <code>-o</code> parameter.
 
 Copy the file to the system directory:
 <pre>
