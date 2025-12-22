@@ -90,6 +90,8 @@ which can be associated with [https://docs.ntfy.sh/publish/#send-http-request HT
 
 = Launch commands =
 
+== Service ==
+
 Test the service:
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
@@ -110,6 +112,70 @@ the terminal outputs of the commands are logged in the files specified by the <c
 <pre>
 cat /tmp/xpl-actions.log
 </pre>
+
+== Power up a machine ==
+
+Powering up a machine can be done using [https://wiki.debian.org/WakeOnLan Wake On LAN].
+This is done by by sending a specific Ethernet packet and must be enabled both in the BIOS and the OS.
+
+Install the necessary commands:
+<pre>
+sudo apt install ethtool
+sudo apt install wakeonlan
+</pre>
+
+Check if <code>WakeOnLan</code> is enabled (adapt interface name):
+<pre>
+ifconfig
+
+INTERFACE=eth0
+sudo ethtool $INTERFACE | grep -i wake-on
+</pre>
+
+<code>Wake-on</code> should be <code>g</code>.
+If not, activate it:
+<pre>
+ethtool -s $INTERFACE wol g
+</pre>
+
+Get a local machine's MAC address:
+<pre>
+MACHINE=Maia
+IP_ADDRESS=`getent hosts $MACHINE.local | cut -d ' ' -f 1`
+MAC_ADDRESS=`ip neighbour | grep $IP_ADDRESS\ dev | cut -d ' ' -f 5`
+echo "\"$MACHINE.local\" has IP address \"$IP_ADDRESS\" and MAC address \"$MAC_ADDRESS\""
+</pre>
+
+Shut down the machine and wake it up:
+<pre>
+wakeonlan $MAC_ADDRESS
+</pre>
+
+== Power down a machine ==
+
+Sending a wake-on-LAN command can be done as follows:
+<pre>
+sudo apt install -y netcat-openbsd
+WAKEUP_STRING=`printf 'F%.0s' {1..12}`
+BROADCAST_ADDRESS='192.168.1.255'
+BROADCAST_ADDRESS='255.255.255.255'
+DISCARD_PORT=9
+MACHINE=Maia
+IP_ADDRESS=`getent hosts $MACHINE.local | cut -d ' ' -f 1`
+MAC_ADDRESS=`ip neighbour | grep $IP_ADDRESS\ dev | cut -d ' ' -f 5`
+MAC_16=`printf "$(echo $MAC_ADDRESS | sed 's/://g')%.0s" {1..16}`
+MAGIC_PACKET=`echo "$WAKEUP_STRING$MAC_16" | sed -e 's/../\\\x&/g'`
+echo -ne $MAGIC_PACKET | nc -w1 -u -b $BROADCAST_ADDRESS $DISCARD_PORT
+</pre>
+
+One can mimic this to send a shutdown command:
+<pre>
+SHUTDOWN_STRING=`printf '0%.0s' {1..12}`
+MAGIC_PACKET=`echo "$SHUTDOWN_STRING$MAC_16" | sed -e 's/../\\\x&/g'`
+echo -ne $MAGIC_PACKET | nc -w1 -u -b $BROADCAST_ADDRESS $DISCARD_PORT
+</pre>
+
+
 
 = Dawn and dusk =
 
