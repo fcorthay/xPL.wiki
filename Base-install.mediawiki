@@ -10,6 +10,24 @@ if not, install it:
 sudo apt install -y git
 </pre>
 
+= Timing commands =
+
+Commands can be scheduled or delayed using the <code>at</code> command.
+It doesn't have sub-minute resolution.
+Install it:
+<pre>
+sudo apt install -y at
+</pre>
+
+Test it:
+<pre>
+echo 'date >> /tmp/at.log' | at now +1 min
+at -l
+# wait one minute
+at -l
+cat /tmp/at.log
+</pre>
+
 = Setup for Perl =
 
 == Locales ==
