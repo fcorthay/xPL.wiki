@@ -175,7 +175,8 @@ MAGIC_PACKET=`echo "$SHUTDOWN_STRING$MAC_16" | sed -e 's/../\\\x&/g'`
 echo -ne $MAGIC_PACKET | nc -w1 -u -b $BROADCAST_ADDRESS $DISCARD_PORT
 </pre>
 
-
+One then needs a script which is launched at reboot (with <code>crontab -e</code>)
+and listens to the discard port 9...
 
 = Dawn and dusk =
 
