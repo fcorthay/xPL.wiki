@@ -54,6 +54,11 @@ It can nevertheless further be read for its logic level.
 
 == Test ==
 
+Make sure that the control user is in the <code>gpio</code> group:
+<pre>
+cat /etc/group | grep gpio
+</pre>
+
 Start the script in a terminal:
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
