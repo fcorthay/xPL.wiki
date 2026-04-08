@@ -57,7 +57,7 @@ It can nevertheless further be read for its logic level.
 Start the script in a terminal:
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
-GPIO_SERVER='dspc-gpio.audioSwitch'
+GPIO_SERVER='audioSwitch'
 $XPL_BASE_DIR/utilities/xpl-RPi_GPIO.py -n $GPIO_SERVER -v
 </pre>
 
