@@ -109,13 +109,13 @@ sudo apt install -y python3-matplotlib
 The xPL scripts are meant to be run by a user other than <code>root</code>.
 Add the <code>control</code> user:
 <pre>
-sudo useradd -m -g users -G users,dialout,audio -s /bin/bash control
+sudo useradd -m -g users -G users,dialout,audio,gpio -s /bin/bash control
 sudo passwd control
 </pre>
 
 Or add the <code>control</code> user to some groups:
 <pre>
-sudo usermod -a -G users,dialout,audio control
+sudo usermod -a -G users,dialout,audio,gpio control
 </pre>
 
 Check the groups containing the user <code>control</code>:
