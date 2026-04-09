@@ -226,6 +226,10 @@ Similarly, the LEDs correspond to any kind of binary output.
 Many RPi peripherals are [[I2C control|controlled over I2C]] (Inter-Integrated Circuit serial bus)
 whose pins are part of the 40-pin General Purpose Input/Ouput (GPIO) connector.
 
+= RFID card reader =
+
+[[RFID card readers]] can be used to provide access to places or services.
+
 = Launch the services at startup =
 
 Launching these utilitiy services at startup us done similarly to the [[XPL-hub#user-content-Launch_the_hub_at_startup|xPL hub]].
