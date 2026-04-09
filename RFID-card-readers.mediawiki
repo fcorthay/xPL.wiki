@@ -50,3 +50,17 @@ Place a card (or a tag) in front of the reader and the terminal output will disp
 * the card's 2-byte <code>Answer To reQuest code A</code> (ATQA)
 * the card's 7-byte <code>Unique IDentifier</code> (UID)
 * the card's 1-byte <code>Select Acknowledge</code> (SAK)
+
+= Test =
+
+Run the <code>xpl-NFC</code> script
+<pre>
+~/Controls/xPL/utilities/xpl-NFC.bash
+</pre>
+
+In another terminal, run an xPL monitor:
+<pre>
+$XPL_BASE_DIR/xPL-base/xpl-monitor.pl -vf
+</pre>
+
+Place cards in front of the reader and check if the xPL messages are properly sent.
