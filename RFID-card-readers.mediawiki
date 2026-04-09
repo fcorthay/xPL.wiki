@@ -64,3 +64,25 @@ $XPL_BASE_DIR/xPL-base/xpl-monitor.pl -vf
 </pre>
 
 Place cards in front of the reader and check if the xPL messages are properly sent.
+Stop the script with a <code>ctrl-C</code>
+
+= Service =
+
+Copy the service definition file to the system:
+<pre>
+SERVICE='xpl-NFC'
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+</pre>
+
+Test the service:
+<pre>
+sudo service $SERVICE start
+sudo service $SERVICE status
+</pre>
+
+Place cards in front of the reader and check if the xPL messages are properly sent.
+
+If it works, enable the service:
+<pre>
+sudo systemctl enable $SERVICE.service
+</pre>
