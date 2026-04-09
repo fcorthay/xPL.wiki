@@ -1,0 +1,52 @@
+[https://en.wikipedia.org/wiki/Radio-frequency_identification Radio-Frequency IDentification] (RFID) technology allows to read tags.
+Card readers can be attached to the RPi via different links:
+* I2C
+* SPI
+* USB
+
+What is described here was done using an ACR122U USB card reader.
+
+= Libnfc =
+
+[https://github.com/nfc-tools/libnfc/ libnfc] is a library which allows userspace application access to NFC devices.
+
+== Group ==
+
+Prior to install the library, make sure that the <code>control</code> user is part of the <code>plugdev</code> group:
+<pre>
+cat /etc/group | grep plugdev
+</pre>
+
+If it isn't the case, add the user to the group:
+<pre>
+sudo usermod -aG plugdev control
+</pre>
+
+You will have to reboot to have the change take effect.
+
+== Installation ==
+
+Install the library:
+<pre>
+sudo apt install libnfc6
+</pre>
+
+Connect the card reader and check that it is seen:
+<pre>
+nfc-list
+</pre>
+
+Install the examples library:
+<pre>
+sudo apt install libnfc-examples
+</pre>
+
+Look for a card (or a tag):
+<pre>
+nfc-poll
+</pre>
+
+Place a card (or a tag) in front of the reader and the terminal output will display:
+* the card's 2-byte <code>Answer To reQuest code A</code> (ATQA)
+* the card's 7-byte <code>Unique IDentifier</code> (UID)
+* the card's 1-byte <code>Select Acknowledge</code> (SAK)
