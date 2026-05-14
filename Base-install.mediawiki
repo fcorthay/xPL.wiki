@@ -47,14 +47,14 @@ perl -e exit
 
 Install the necessary package for the documentation of Perl scripts:
 <pre>
-sudo apt install perl-doc
+sudo apt install -y perl-doc
 </pre>
 
 == Library for finding Ethernet interfaces ==
 
 Install the Perl library to find the Ethernet interfaces:
 <pre>
-sudo apt install libio-interface-perl
+sudo apt install -y libio-interface-perl
 </pre>
 
 Lookup the existing interfaces on the computer:
