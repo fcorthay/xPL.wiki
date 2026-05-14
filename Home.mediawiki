@@ -27,7 +27,7 @@ The xPL services are grouped in the following categories:
 ** [[myStrom|myStrom buttons]] integration
 ** [[Flic-Button|Flic Button]] integration
 ** [[Shelly|Shelly LED strips]] control
-** specific services such as displaying time with a LED strip
+** [[lights-blinds#user-content-Specific_services|specific services]] such as displaying time with a LED strip
 * [[audio-video|audio/video devices control]]
 ** Multiroom audio [[audio-video#Multiroom audio|snapcast controller]]
 ** [[audio-video#Sony Bravia Screen|Sony Bravia Screen]]
