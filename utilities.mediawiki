@@ -201,8 +201,6 @@ $XPL_BASE_DIR/xPL-base/xpl-send.py -v -c dawnDusk.basic command=status query=all
 
 = Voice control =
 
-:''under development''
-
 Voice control can be implemented with the help of a Speech To Text (STT) Application Programming Interface (API).
 
 Install [https://alphacephei.com/vosk/ Vosk] and its dependencies:
@@ -213,6 +211,24 @@ sudo apt install python3-pyaudio
 
 The xPL service has been written based on the [https://github.com/alphacep/vosk-api Vosk Speech Recognition Toolkit]
 Python examples.
+
+Test the service:
+<pre>
+XPL_BASE_DIR=/home/control/Controls/xPL
+$XPL_BASE_DIR/utilities/speechToText.py -h
+$XPL_BASE_DIR/utilities/speechToText.py -v
+</pre>
+
+In another window, send the command:
+<pre>
+XPL_BASE_DIR=/home/control/Controls/xPL
+$XPL_BASE_DIR/xPL-base/xpl-monitor.py -v
+</pre>
+
+Speak to the microphone and see what happens.
+On a RPi 3B with 1 GB RAM, the service uses 100% CPU and 50% memory.
+
+The TTS messages can be parsed by [[central#Central_control|xpl-central]] to send controls.
 
 = Device location =
 
