@@ -199,6 +199,21 @@ XPL_BASE_DIR=~/Controls/xPL
 $XPL_BASE_DIR/xPL-base/xpl-send.py -v -c dawnDusk.basic command=status query=all
 </pre>
 
+= Voice control =
+
+:''under development''
+
+Voice control can be implemented with the help of a Speech To Text (STT) Application Programming Interface (API).
+
+Install [https://alphacephei.com/vosk/ Vosk] and its dependencies:
+<pre>
+sudo pip install vosk --break-system-packages
+sudo apt install python3-pyaudio
+</pre>
+
+The xPL service has been written based on the [https://github.com/alphacep/vosk-api Vosk Speech Recognition Toolkit]
+Python examples.
+
 = Device location =
 
 :''under development''
