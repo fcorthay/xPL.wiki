@@ -48,7 +48,8 @@ The xPL services are grouped in the following categories:
 
 == HTTP ports ==
 
-Some services listen to specific HTTP ports:
+Some services listen to specific HTTP ports.
+Here the ones I use:
 * [https://github.com/fcorthay/web-control home control web server], default port <code>8001</code>, transforms HTTP requests into xPL messages
 * [[central#REST interface|xpl-rest]], default port <code>8002</code>, transforms HTTP requests into xPL messages
 * [[utilities#Device location|xpl-location]], default port <code>8003</code>, transforms GPS location messages into xPL messages
@@ -105,3 +106,10 @@ Check the status of the xPL services:
 <pre>
 systemctl list-units --type=service | grep \ xpl-
 </pre>
+
+= Hardware =
+
+My home server runs on a RPi&nbsp;5.
+The xPL services are not that demanding, but the server tackles other jobs.
+
+I have chosen to add an [[UPS]] in order not to be disturbed by mains shortage, even if it is quite uncommon where I live.
