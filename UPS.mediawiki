@@ -1,0 +1,41 @@
+The [https://www.se.com/us/en/brands/apc/ APC] Uninterruptible Power Supply (UPS) devices
+allow to protect from mains surges and continue to deliver power when the mains fail.
+
+= Install =
+
+The APC UPS daemon, which runs on Linux, UNIX, macOS and Windows, allows the computer to interact with APC Devices.
+Install it :
+<pre>
+sudo apt install -y apcupsd
+</pre>
+
+enable <code></code>  :
+<pre>
+sudo nano /etc/default/apcupsd
+# change to ISCONFIGURED=yes
+sudo systemctl stop apcupsd
+sudo systemctl enable apcupsd
+sudo systemctl start apcupsd
+</pre>
+
+My UPS is connected via USB.
+Update this information :
+<pre>
+sudo nano /etc/apcupsd/apcupsd.conf
+</pre>
+
+and change to :
+<pre>
+UPSCABLE usb
+UPSTYPE usb
+#DEVICE /dev/ttyS0
+DEVICE
+</pre>
+
+Restart the service :
+<pre>
+sudo service apcupsd restart
+sudo service apcupsd status | cat
+</pre>
+
+Another option is to use [https://networkupstools.org/ nut].
