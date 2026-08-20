@@ -1,7 +1,7 @@
 The [https://www.se.com/us/en/brands/apc/ APC] Uninterruptible Power Supply (UPS) devices
 allow to protect from mains surges and continue to deliver power when the mains fail.
 
-= Install =
+= APC UPS daemon =
 
 The APC UPS daemon, which runs on Linux, UNIX, macOS and Windows, allows the computer to interact with APC Devices.
 Install it :
@@ -38,4 +38,37 @@ sudo service apcupsd restart
 sudo service apcupsd status | cat
 </pre>
 
+= Network UPS Tools =
+
 Another option is to use [https://networkupstools.org/ nut].
+
+Install nut:
+<pre>
+sudo apt install nut
+</pre>
+
+Specify your UPS:
+<pre>
+sudo nut-scanner
+# copy the definition and paste at the end:
+sudo nano /etc/nut/ups.conf
+</pre>
+
+Specify users:
+<pre>
+sudo nano /etc/nut/upsd.users
+# define [admin] and [upsmon] accesses
+sudo nano /etc/nut/upsmon.conf
+# define the MONITOR
+</pre>
+
+Start the services:
+<pre>
+sudo upsdrvctl start
+sudo systemctl restart nut-server nut-client
+</pre>
+
+Check the UPS status:
+<pre>
+upsc nutdev1@localhost
+</pre>
