@@ -135,7 +135,7 @@ $XPL_BASE_DIR/central/xpl-homeState.pl -vn home
 In another terminal window, modify a value:
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
-$XPL_BASE_DIR/xPL-base/xpl-send.py -v -d state.basic room=study kind=lights object=ceiling value=on command=update
+$XPL_BASE_DIR/xPL-base/xpl-send.py -v -c state.basic room=study kind=lights object=ceiling value=on command=update
 $XPL_BASE_DIR/xpl-send.pl -v -c state.basic room=study kind=lights object=ceiling command=ask
 cat $XPL_BASE_DIR/central/state.xml  | grep 'study.*lights'
 </pre>
