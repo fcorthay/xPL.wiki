@@ -264,15 +264,9 @@ whose pins are part of the 40-pin General Purpose Input/Ouput (GPIO) connector.
 = Launch the services at startup =
 
 Launching these utilitiy services at startup us done similarly to the [[XPL-hub#user-content-Launch_the_hub_at_startup|xPL hub]].
-For the audio alert copy the reference service description, <code>xpl-alert.service</code>, to your system:
-<pre>
-XPL_BASE_DIR=~/Controls/xPL
-SERVICE='xpl-alert'
-sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
-</pre>
+For the audio alert, for example, copy the reference service description, <code>xpl-alert.service</code>, to your system.
 
-Edit it to your personal usage.
-
+You might want to edit it to your personal usage.
 Here what it looks like:
 <pre>
 [Unit]
@@ -290,11 +284,18 @@ Restart=always
 WantedBy=multi-user.target
 </pre>
 
+Copy the service description to the system:
+<pre>
+XPL_BASE_DIR=~/Controls/xPL
+SERVICE='xpl-alert'
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+</pre>
+
 Activate the service:
 <pre>
 SERVICE='xpl-alert'
-sudo systemctl enable $SERVICE.service
 sudo service $SERVICE start
+sudo systemctl enable $SERVICE.service
 </pre>
 
 Reboot and check:
