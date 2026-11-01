@@ -14,7 +14,7 @@ Both can be controlled per <i>JavaScript Object Notation - Remote Procedure Call
 == Room receiver ==
 
 The room receivers are [https://www.raspberrypi.com/products/raspberry-pi-3-model-b/ Raspberry Pi&nbsp;3] modules with an amplifier hat.
-They run a [https://mjaggard.github.io/snapcast/ snapcast] client which can be controlled by the available [https://github.com/badaix/snapcast/blob/develop/doc/json_rpc_api/control.md#requests requests].
+They run a [https://github.com/snapcast/snapcast snapcast] client which can be controlled by the available [https://github.com/badaix/snapcast/blob/develop/doc/json_rpc_api/control.md#requests requests].
 
 Test the control:
 <pre>
@@ -29,6 +29,23 @@ XPL_BASE_DIR=/home/control/Controls/xPL
 $XPL_BASE_DIR/xPL-base/xpl-send.py -v -c snapcast.basic client=* command=volume level=50
 $XPL_BASE_DIR/xPL-base/xpl-send.py -v -c snapcast.basic client=* command=mute
 </pre>
+
+== Volume dials ==
+
+The volume can controlled [https://github.com/fcorthay/RPi-multiroom-audio/wiki/management#user-content-Output_volume at different points in the audio chain],
+from the music source through the routing components up to the amplifier board.
+The components provide an Application Programming Interface (API) which can be accessed
+via the Command Line Interface (CLI), a web page or a mobile app.
+
+A more direct approach is to connect a volume dial to the amplifier.
+Several options are found on the [https://learn.adafruit.com/ Adafruit learning system] pages,
+out of which:
+* a [https://learn.adafruit.com/media-dial media dial] connected via USB
+* a [https://learn.adafruit.com/adafruit-i2c-qt-rotary-encoder rotary encoder] connected to the RPi's GPIO via I2C
+
+The xPL [[knob volume control]] approach to this is to make use of 2&nbsp;components:
+* a knob service reading the position from the hardware dial and sending trigger messages
+* a volume control service calculating the volume from the dial position and controlling the output volume
 
 = Sony Bravia screen =
 
