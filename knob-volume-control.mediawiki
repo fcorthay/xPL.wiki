@@ -1,0 +1,56 @@
+The volume of audio devices can be controlled using xPL.
+This can be done in a 2-stage approach:
+* a volume dial is read and trigger messages are sent
+* the trigger messages are received and transformed to volume control
+
+This approach allows to mix different dial knob or LCD display types
+with different volume control methods.
+Also, the dials do not have to be fixed on the sound source to be controlled
+and even the xPL volume control components don't have to run on the sound sources.
+
+= Dial knobs =
+
+Different types of knobs can be used.
+
+== USB serial ==
+
+The [https://learn.adafruit.com/media-dial media dial]
+proposed by [https://learn.adafruit.com/u/pixil3d [Ruiz Brothers](https://learn.adafruit.com/u/pixil3d)]
+connects to a machine and advertises to be a Human Interface Device (HID) keyboard.
+
+I have modified the code to have the knob controller to provide an USB serial port on the host machine.
+It uses the <code>usb_cdc</code> library and sends a <code>Position %d</code> message when the knob is turned.
+In the message, <code>%d</code> represents a number corresponding to the knob's and the pixel ring's position.
+With this, attaching the dial to a computer reveals 2&nbsp;serial ports:
+* <code>ttyACM0</code> provides access to the circuitpython's REST interface
+* <code>ttyACM1</code> provides access to the position messages sent by the dial knob
+
+The <code>xpl-knob-serial.py</code> read the messages sent by the dial ant emits trigger messages.
+Connect the dial to an USB port and look for the serial port:
+<pre>
+ls -l /dev/tty* | grep -v tty[0-9]
+</pre>
+
+If it doesn't appear as <code>ttyACM1</code>, one has to explicity specify it on the command line.
+
+Test the dial position service:
+<pre>
+$XPL_BASE_DIR/audio-video/xpl-knob-serial.py -h
+$XPL_BASE_DIR/audio-video/xpl-knob-serial.py -v
+</pre>
+
+In another terminal window, open the xPL monitor:
+<pre>
+$XPL_BASE_DIR/xPL-base/xpl-monitor.pl -vf
+</pre>
+
+Messages should appear when the knob is rotated.
+
+A service definition file is found in the repository: <code>services/xpl-knob.service</code>.
+It can be edited, [[utilities#user-content-Launch_the_services_at_startup|copied to the system and activated]].
+
+== GPIO I2C ==
+
+<em>TBD </em>
+
+= Volume control =
