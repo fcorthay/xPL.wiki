@@ -54,3 +54,25 @@ It can be edited, [[utilities#user-content-Launch_the_services_at_startup|copied
 <em>TBD </em>
 
 = Volume control =
+
+The volume control service changes the volume on the [https://www.alsa-project.org/ ALSA] level.
+The <code>xpl-volume.py</code> script reacts on:
+* direct <code>volume.basic</code> messages
+* <code>xxx</code> knob position messages
+
+Test the service:
+<pre>
+$XPL_BASE_DIR/audio-video/xpl-volume.py -h
+$XPL_BASE_DIR/audio-video/xpl-volume.py -v
+</pre>
+
+In another terminal window, open the xPL monitor:
+<pre>
+$XPL_BASE_DIR/xPL-base/xpl-monitor.pl -vf
+</pre>
+
+In third terminal window, send volume commands:
+<pre>
+AMPLIFIER='Skirtos'
+$XPL_BASE_DIR/xPL-base/xpl-send.pl -v -d dspc-volume.$AMPLIFIER -c volume.basic volume=75
+</pre>
