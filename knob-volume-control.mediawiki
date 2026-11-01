@@ -31,7 +31,7 @@ Connect the dial to an USB port and look for the serial port:
 ls -l /dev/tty* | grep -v tty[0-9]
 </pre>
 
-If it doesn't appear as <code>ttyACM1</code>, one has to explicity specify it on the command line.
+If it doesn't appear as <code>ttyACM1</code>, one has to explicitly specify it on the command line.
 
 Test the dial position service:
 <pre>
@@ -51,7 +51,7 @@ It can be edited, [[utilities#user-content-Launch_the_services_at_startup|copied
 
 == GPIO I2C ==
 
-<em>TBD </em>
+<em>TBD</em>
 
 = Volume control =
 
@@ -76,3 +76,8 @@ In third terminal window, send volume commands:
 AMPLIFIER='Skirtos'
 $XPL_BASE_DIR/xPL-base/xpl-send.pl -v -d dspc-volume.$AMPLIFIER -c volume.basic volume=75
 </pre>
+
+<em>Add dial position trigger</em>
+
+A service definition file is found in the repository: <code>services/xpl-volume.service</code>.
+It can be edited, [[utilities#user-content-Launch_the_services_at_startup|copied to the system and activated]].
