@@ -167,6 +167,17 @@ is a mechanism to bypass the [https://en.wikipedia.org/wiki/Same-origin_policy s
 If the <code>xpl-rest.py</code> script doesn't receive access to some HTTP requests,
 consider using <code>xpl-rest-cors.py</code> instead.
 
+== REST xPL interface ==
+
+The REST interface allows to directly send xPL messages.
+
+Send an xPL message from anywhere (adapt):
+<pre>
+REST_SERVER='mondzeu.dyndns.ch'
+REST_PORT='8002'
+curl -X PUT "http://$REST_SERVER:$REST_PORT/xpl?-t=trig&-c=test.basic&hello=world"
+</pre>
+
 == REST home state interface ==
 
 The REST interface allows to interact with the [[central#Home_state|home state]].
