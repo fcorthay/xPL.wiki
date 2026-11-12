@@ -226,7 +226,7 @@ XPL_BASE_DIR=~/Controls/xPL
 $XPL_BASE_DIR/central/xpl-rest.py -v
 </pre>
 
-This starts a web server on port <code>8002</code>.
+This starts a web server, by default on port <code>8002</code>.
 
 It can be tested in a web browser with the URL (adapt server and port):
 <pre>
