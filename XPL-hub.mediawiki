@@ -94,8 +94,9 @@ sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
 Activate the service:
 <pre>
 SERVICE='xpl-hub'
-sudo systemctl enable $SERVICE.service
 sudo service $SERVICE start
+
+sudo systemctl enable $SERVICE.service
 </pre>
 
 Reboot and check:
