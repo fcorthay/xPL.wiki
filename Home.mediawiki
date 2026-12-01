@@ -61,12 +61,12 @@ Moving services requires to stop them on a given device and starting them on ano
 Stop a service on a given device:
 <pre>
 su
-ll /lib/systemd/system/xpl-*
+ll /etc/systemd/system/xpl-*
 systemctl list-units --type=service --state=running | grep xpl
 SERVICE='xpl-central'
 DIRECTORY='central'
 
-SERVICE_DEFINITION="/lib/systemd/system/$SERVICE"
+SERVICE_DEFINITION="/etc/systemd/system/$SERVICE"
 reset
 echo -e "\n$SERVICE_DEFINITION.service\n"
 echo ; cat $SERVICE_DEFINITION.service ; echo
@@ -87,7 +87,7 @@ su
 SERVICE='xpl-central'
 DIRECTORY='central'
 
-nano /lib/systemd/system/$SERVICE.service
+nano /etc/systemd/system/$SERVICE.service
 
 SERVICE_SCRIPT="/home/control/Controls/xPL/$DIRECTORY/$SERVICE.pl"
 nano $SERVICE_SCRIPT
