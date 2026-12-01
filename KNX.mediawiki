@@ -97,13 +97,13 @@ Define and start the services:
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
 SERVICE='xpl-knxRead'
-sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /etc/systemd/system/
 sudo systemctl enable $SERVICE.service
 sudo service $SERVICE start
 service $SERVICE status | cat
 
 SERVICE='xpl-knxWrite'
-sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /etc/systemd/system/
 sudo systemctl enable $SERVICE.service
 sudo service $SERVICE start
 service $SERVICE status | cat
