@@ -288,7 +288,7 @@ Copy the service description to the system:
 <pre>
 XPL_BASE_DIR=~/Controls/xPL
 SERVICE='xpl-alert'
-sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /etc/systemd/system/
 </pre>
 
 Activate the service:
