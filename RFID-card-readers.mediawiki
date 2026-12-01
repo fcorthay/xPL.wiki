@@ -71,7 +71,7 @@ Stop the script with a <code>ctrl-C</code>
 Copy the service definition file to the system:
 <pre>
 SERVICE='xpl-NFC'
-sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /etc/systemd/system/
 </pre>
 
 Test the service:
