@@ -93,7 +93,7 @@ nano $XPL_BASE_DIR/services/$SERVICE.service
 
 Copy the file to the system directory:
 <pre>
-sudo cp $XPL_BASE_DIR/services/$SERVICE.service /lib/systemd/system/
+sudo cp $XPL_BASE_DIR/services/$SERVICE.service /etc/systemd/system/
 </pre>
 
 Start the service:
